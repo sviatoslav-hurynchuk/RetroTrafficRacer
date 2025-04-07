@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,7 +18,7 @@ namespace RetroTrafficRacer.Models
             set
             {
                 positionX = value;
-                Console.WriteLine($"PositionX changed to {positionX}");
+                Debug.WriteLine($"PositionX changed to {positionX}");
                 OnPropertyChanged(nameof(PositionX));
             }
         }   
@@ -28,7 +29,7 @@ namespace RetroTrafficRacer.Models
             set
             {
                 positionY = value;
-                Console.WriteLine($"PositionY changed to {positionY}");
+                Debug.WriteLine($"PositionY changed to {positionY}");
                 OnPropertyChanged(nameof(PositionY));
             }
         }
@@ -38,13 +39,13 @@ namespace RetroTrafficRacer.Models
 
     public void MoveLeft()
     {
-        PositionX -= 10;
+        PositionX -= 5;
         OnPropertyChanged(nameof(PositionX)); // Оновлення UI
     }
 
     public void MoveRight()
     {
-        PositionX += 10;
+        PositionX += 5;
         OnPropertyChanged(nameof(PositionX)); // Оновлення UI
     }
 }

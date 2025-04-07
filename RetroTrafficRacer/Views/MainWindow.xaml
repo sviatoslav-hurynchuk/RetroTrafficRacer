@@ -1,0 +1,44 @@
+﻿<Window x:Class="RetroTrafficRacer.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Retro Traffic Racer"
+        Height="600" Width="450"
+        Focusable="True"
+        KeyDown="Window_KeyDown"
+        KeyUp="Window_KeyUp"
+        Loaded="Window_Loaded">
+
+
+   
+   
+        
+
+
+        <!-- Трафік -->
+        <Canvas Background="Gray">
+       
+        <!-- Гравець -->
+            <Rectangle Fill="Blue" Width="50" Height="100"
+               Canvas.Left="{Binding Player.PositionX}"
+               Canvas.Top="{Binding Player.PositionY}" />
+
+            <!-- Трафік -->
+        <ItemsControl ItemsSource="{Binding Traffic}">
+            <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Rectangle Fill="Red" Width="50" Height="100">
+                            <Rectangle.RenderTransform>
+                                <TranslateTransform 
+                            X="{Binding PositionX}" 
+                            Y="{Binding PositionY}" />
+                            </Rectangle.RenderTransform>
+                        </Rectangle>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Canvas>
+
+
+   
+
+</Window>
