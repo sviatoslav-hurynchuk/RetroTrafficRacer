@@ -41,15 +41,17 @@ namespace RetroTrafficRacer.ViewModels
             Debug.WriteLine($"Frame time: {frameTime} ms");
             _stopwatch.Restart(); // Перезапускаємо для наступного кадру
 
-            foreach (var car in Traffic)
-            {
-                car.MoveDown();
-
-                if (car.PositionY > 600)
+          
+                foreach (var car in Traffic)
                 {
-                    car.ResetPosition();
+                    car.MoveDown();
+
+                    if (car.PositionY > 600)
+                    {
+                        car.ResetPosition();
+                    }
                 }
-            }
+            
         }
 
       

@@ -29,7 +29,6 @@ namespace RetroTrafficRacer.Models
             set
             {
                 positionY = value;
-                Debug.WriteLine($"PositionY changed to {positionY}");
                 OnPropertyChanged(nameof(PositionY));
             }
         }
@@ -39,13 +38,13 @@ namespace RetroTrafficRacer.Models
 
     public void MoveLeft()
     {
-        PositionX -= 5;
+        PositionX -= 1;
         OnPropertyChanged(nameof(PositionX)); // Оновлення UI
     }
 
     public void MoveRight()
     {
-        PositionX += 5;
+        PositionX += 1;
         OnPropertyChanged(nameof(PositionX)); // Оновлення UI
     }
 }

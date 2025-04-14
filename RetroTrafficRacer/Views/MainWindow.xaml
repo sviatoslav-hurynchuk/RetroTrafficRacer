@@ -8,37 +8,31 @@
         KeyUp="Window_KeyUp"
         Loaded="Window_Loaded">
 
-
-   
-   
-        
-
-
-        <!-- Трафік -->
-        <Canvas Background="Gray">
-       
+    <Canvas Background="Gray">
         <!-- Гравець -->
-            <Rectangle Fill="Blue" Width="50" Height="100"
+        <Image Source="../Assets/Countach.png" Width="75" 
                Canvas.Left="{Binding Player.PositionX}"
                Canvas.Top="{Binding Player.PositionY}" />
 
-            <!-- Трафік -->
+        <!-- Трафік -->
         <ItemsControl ItemsSource="{Binding Traffic}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Rectangle Fill="Red" Width="50" Height="100">
-                            <Rectangle.RenderTransform>
-                                <TranslateTransform 
-                            X="{Binding PositionX}" 
-                            Y="{Binding PositionY}" />
-                            </Rectangle.RenderTransform>
-                        </Rectangle>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </Canvas>
-
-
-   
+                <DataTemplate>
+                    <Image Source="../Assets/Chrysler.png" Width="60" >
+                        <Image.RenderTransform>
+                            <TranslateTransform 
+                                X="{Binding PositionX}" 
+                                Y="{Binding PositionY}" />
+                        </Image.RenderTransform>
+                    </Image>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Canvas>
 
 </Window>
