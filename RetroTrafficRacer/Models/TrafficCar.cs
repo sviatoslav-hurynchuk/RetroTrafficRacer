@@ -17,7 +17,7 @@ namespace RetroTrafficRacer.Models
 
         public void ResetPosition()
         {
-            PositionY = -100;
+            PositionY = -300;
             PositionX = _random.Next(_laneMin, _laneMax);
             OnPropertyChanged(nameof(PositionX));
             OnPropertyChanged(nameof(PositionY));

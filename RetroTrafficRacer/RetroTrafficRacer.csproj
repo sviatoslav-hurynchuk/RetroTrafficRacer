@@ -12,6 +12,7 @@
     <None Remove="Assets\Chrysler.png" />
     <None Remove="Assets\ChryslerConvertible.png" />
     <None Remove="Assets\Countach.png" />
+    <None Remove="Assets\Road.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,6 +27,9 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Countach.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Road.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

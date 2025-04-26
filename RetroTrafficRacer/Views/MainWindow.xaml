@@ -8,7 +8,10 @@
         KeyUp="Window_KeyUp"
         Loaded="Window_Loaded">
 
-    <Canvas Background="Gray">
+    <Canvas x:Name="GameCanvas">
+        <Image x:Name="Road1" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="0"/>
+        <Image x:Name="Road2" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="-600"/>
+
         <!-- Гравець -->
         <Image Source="../Assets/Countach.png" Width="75" 
                Canvas.Left="{Binding Player.PositionX}"
