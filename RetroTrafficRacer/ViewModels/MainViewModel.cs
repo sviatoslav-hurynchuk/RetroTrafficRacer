@@ -3,21 +3,15 @@ using RetroTrafficRacer.Views;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-public class MainViewModel : INotifyPropertyChanged
+public class MainViewModel : BaseViewModel
 {
     private object _currentView;
 
     public object CurrentView
     {
         get => _currentView;
-        set
-        {
-            if (_currentView != value)
-            {
-                _currentView = value;
-                OnPropertyChanged();
-            }
-        }
+        set => SetProperty(ref _currentView, value);
+
     }
 
     public MainViewModel()
@@ -34,12 +28,5 @@ public class MainViewModel : INotifyPropertyChanged
     private void ShowGame()
     {
         CurrentView = new GameView();
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-
-    protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

@@ -18,7 +18,7 @@ namespace RetroTrafficRacer.Models
             set
             {
                 positionX = value;
-                Debug.WriteLine($"PositionX changed to {positionX}");
+               // Debug.WriteLine($"PositionX changed to {positionX}");
                 OnPropertyChanged(nameof(PositionX));
             }
         }   

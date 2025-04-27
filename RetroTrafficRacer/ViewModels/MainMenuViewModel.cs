@@ -5,7 +5,7 @@ using RetroTrafficRacer.Views;
 
 namespace RetroTrafficRacer.ViewModels
 {
-    public class MainMenuViewModel
+    public class MainMenuViewModel : BaseViewModel
     {
         public event Action ShowGameRequested;
 
