@@ -1,0 +1,8 @@
+﻿<UserControl x:Class="RetroTrafficRacer.Views.MainMenuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             DataContext="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Button Content="Start Game" Command="{Binding ShowGameCommand}" Width="200" Height="50" Margin="0,10"/>
+    </StackPanel>
+</UserControl>
