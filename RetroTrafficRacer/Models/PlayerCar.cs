@@ -9,43 +9,16 @@ namespace RetroTrafficRacer.Models
 {
     public class PlayerCar : Car
     {
-        private int positionX;
-        private int positionY;
-
-        public int PositionX
-        {
-            get => positionX;
-            set
-            {
-                positionX = value;
-               // Debug.WriteLine($"PositionX changed to {positionX}");
-                OnPropertyChanged(nameof(PositionX));
-            }
-        }   
-
-        public int PositionY
-        {
-            get => positionY;
-            set
-            {
-                positionY = value;
-                OnPropertyChanged(nameof(PositionY));
-            }
-        }
-
-
-      
-
     public void MoveLeft()
     {
         PositionX -= 1;
-        OnPropertyChanged(nameof(PositionX)); // Оновлення UI
+        OnPropertyChanged(nameof(PositionX));
     }
 
     public void MoveRight()
     {
         PositionX += 1;
-        OnPropertyChanged(nameof(PositionX)); // Оновлення UI
+        OnPropertyChanged(nameof(PositionX)); 
     }
 }
 

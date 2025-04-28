@@ -1,7 +1,6 @@
 ﻿using RetroTrafficRacer.ViewModels;
 using RetroTrafficRacer.Views;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 public class MainViewModel : BaseViewModel
 {
@@ -11,22 +10,24 @@ public class MainViewModel : BaseViewModel
     {
         get => _currentView;
         set => SetProperty(ref _currentView, value);
-
     }
 
     public MainViewModel()
     {
-        // Ініціалізуємо MainMenuViewModel
-        var menuViewModel = new MainMenuViewModel();
-        menuViewModel.ShowGameRequested += ShowGame;
-
-        // Початково показуємо меню
-        CurrentView = new MainMenuView { DataContext = menuViewModel };
+        ShowMenu();
     }
 
-    // Метод для зміни на GameView
     private void ShowGame()
     {
-        CurrentView = new GameView();
+        var gameViewModel = new GameViewModel();
+        gameViewModel.ShowMenuRequested += ShowMenu;
+        CurrentView = new GameView { DataContext = gameViewModel };
+    }
+
+    private void ShowMenu()
+    {
+        var menuViewModel = new MainMenuViewModel();
+        menuViewModel.ShowGameRequested += ShowGame;
+        CurrentView = new MainMenuView { DataContext = menuViewModel };
     }
 }

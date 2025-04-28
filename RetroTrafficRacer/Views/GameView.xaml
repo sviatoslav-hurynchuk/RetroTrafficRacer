@@ -11,11 +11,6 @@
         <Image x:Name="Road1" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="0"/>
         <Image x:Name="Road2" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="-600"/>
       
-        <TextBlock Text="{Binding AverageFps, StringFormat='FPS: {0:F1}'}"
-           Foreground="LightGreen"
-           FontSize="20"
-           Canvas.Left="10"
-           Canvas.Top="10"/>
 
         <!-- Гравець -->
         <Image Source="../Assets/Countach.png" Width="75" 
@@ -41,6 +36,53 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+        <TextBlock Text="{Binding AverageFps, StringFormat='FPS: {0:F1}'}"
+           Foreground="LightGreen"
+           FontSize="20"
+           Canvas.Left="10"
+           Canvas.Top="10"/>
+        <TextBlock Text="{Binding OvertakeCount, StringFormat='Score: {0}'}" 
+           Foreground="Black"
+           FontSize="20"
+           Canvas.Right="20"
+           Canvas.Top="10"/>
+
+        <Button Content="Main Menu"
+        Width="140"
+        Height="40"
+        FontSize="16"
+        Background="#FF2E8B57"  
+            Foreground="White"
+        BorderThickness="0"
+        Cursor="Hand"
+        HorizontalAlignment="Left"
+        Canvas.Top="30"
+        Margin="10"
+        Padding="5"
+        Command="{Binding ShowMenuCommand}">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#FF3CB371"/>
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+
+
     </Canvas>
 
 </UserControl>
