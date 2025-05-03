@@ -1,6 +1,5 @@
 ﻿using RetroTrafficRacer.ViewModels;
 using RetroTrafficRacer.Views;
-using System.ComponentModel;
 
 public class MainViewModel : BaseViewModel
 {
@@ -21,6 +20,8 @@ public class MainViewModel : BaseViewModel
     {
         var gameViewModel = new GameViewModel();
         gameViewModel.ShowMenuRequested += ShowMenu;
+        gameViewModel.RestartRequested += ShowGame; // 🔁 Ось правильна підписка на рестарт
+
         CurrentView = new GameView { DataContext = gameViewModel };
     }
 
@@ -28,6 +29,7 @@ public class MainViewModel : BaseViewModel
     {
         var menuViewModel = new MainMenuViewModel();
         menuViewModel.ShowGameRequested += ShowGame;
+
         CurrentView = new MainMenuView { DataContext = menuViewModel };
     }
 }

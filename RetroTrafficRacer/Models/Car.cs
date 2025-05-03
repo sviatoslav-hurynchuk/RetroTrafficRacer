@@ -1,13 +1,43 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Windows;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 public class Car : INotifyPropertyChanged
 {
-    private int positionX;
-    public int PositionX
+    private double width;
+    public double Width
+    {
+        get => width;
+        set
+        {
+            if (width != value)
+            {
+                width = value;
+                OnPropertyChanged(nameof(Width));
+            }
+        }
+    }
+
+    private double height;
+    public double Height
+    {
+        get => height;
+        set
+        {
+            if (height != value)
+            {
+                height = value;
+                OnPropertyChanged(nameof(Height));
+            }
+        }
+    }
+
+
+    private double positionX;
+    public double PositionX
     {
         get => positionX;
         set
@@ -20,8 +50,8 @@ public class Car : INotifyPropertyChanged
         }
     }
 
-    private int positionY;
-    public int PositionY
+    private double positionY;
+    public double PositionY
     {
         get => positionY;
         set
@@ -34,8 +64,8 @@ public class Car : INotifyPropertyChanged
         }
     }
 
-    private int speed;
-    public int Speed
+    private double speed;
+    public double Speed
     {
         get => speed;
         set
@@ -47,6 +77,23 @@ public class Car : INotifyPropertyChanged
             }
         }
     }
+
+    private string _imageSource;
+
+    public string ImageSource
+    {
+        get => _imageSource;
+        set
+        {
+            _imageSource = value;
+            OnPropertyChanged(nameof(ImageSource));
+        }
+    }
+
+    public Rect GetBounds()
+{
+    return new Rect(PositionX, PositionY, Width-20, Height-10);
+}
 
     public event PropertyChangedEventHandler? PropertyChanged;
     protected void OnPropertyChanged(string propertyName)

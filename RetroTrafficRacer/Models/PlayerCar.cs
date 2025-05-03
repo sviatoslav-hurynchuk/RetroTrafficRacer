@@ -9,7 +9,11 @@ namespace RetroTrafficRacer.Models
 {
     public class PlayerCar : Car
     {
-    public void MoveLeft()
+        public PlayerCar()
+        {
+            ImageSource = "../Assets/Countach.png"; 
+        }
+        public void MoveLeft()
     {
         PositionX -= 1;
         OnPropertyChanged(nameof(PositionX));

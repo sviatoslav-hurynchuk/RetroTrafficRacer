@@ -8,14 +8,17 @@
         Loaded="Window_Loaded">
 
     <Canvas x:Name="GameCanvas">
-        <Image x:Name="Road1" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="0"/>
-        <Image x:Name="Road2" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="-600"/>
-      
+        <Image x:Name="Road1" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="{Binding Road.Road1Y}" />
+        <Image x:Name="Road2" Source="pack://application:,,,/Assets/Road.png" Width="440"  Canvas.Left="0" Canvas.Top="{Binding Road.Road2Y}" />
+
+
 
         <!-- Гравець -->
-        <Image Source="../Assets/Countach.png" Width="75" 
+        <Image Source="{Binding Player.ImageSource}"
                Canvas.Left="{Binding Player.PositionX}"
-               Canvas.Top="{Binding Player.PositionY}" />
+               Canvas.Top="{Binding Player.PositionY}"
+               Width="{Binding Player.Width}"
+       Height="{Binding Player.Height}"/>
 
         <!-- Трафік -->
         <ItemsControl ItemsSource="{Binding Traffic}">
@@ -26,7 +29,9 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Image Source="../Assets/Chrysler.png" Width="60" >
+                    <Image Source="{Binding ImageSource}"  
+                           Width="{Binding Width}"
+                           Height="{Binding Height}" >
                         <Image.RenderTransform>
                             <TranslateTransform 
                                 X="{Binding PositionX}" 
@@ -82,6 +87,43 @@
             </Button.Style>
         </Button>
 
+        <Canvas x:Name="GameOverOverlay"
+        Background="#AA000000"
+        Visibility="{Binding IsGameOverVisibility}"
+        Panel.ZIndex="10"
+        Width="450" Height="600">
+
+            <TextBlock Text="АВАРІЯ!"
+               FontSize="40"
+               Foreground="White"
+               HorizontalAlignment="Left"
+               Canvas.Left="154"
+               Canvas.Top="144" />
+
+            <Button Content="Спробувати знову"
+            Width="220" Height="60" 
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Background="#FF1E90FF" 
+                    Foreground="White" 
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Padding="10"
+            Canvas.Left="115" Canvas.Top="215"
+            Command="{Binding RestartViewCommand}" />
+
+            <Button Content="Головне меню"
+           Width="142" Height="44" 
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Background="#224378" 
+                    Foreground="White" 
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Padding="10"
+            Canvas.Left="154" Canvas.Top="300"
+            Command="{Binding ShowMenuCommand}" HorizontalAlignment="Left" VerticalAlignment="Center" />
+        </Canvas>
 
     </Canvas>
 

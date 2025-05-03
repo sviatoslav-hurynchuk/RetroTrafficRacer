@@ -9,10 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\2.png" />
+    <None Remove="Assets\BrownCruiser.png" />
     <None Remove="Assets\Chrysler.png" />
     <None Remove="Assets\ChryslerConvertible.png" />
     <None Remove="Assets\Countach.png" />
+    <None Remove="Assets\Lincoln.png" />
     <None Remove="Assets\Road.png" />
+    <None Remove="Assets\YellowCruiser.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -20,6 +24,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\BrownCruiser.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Chrysler.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
@@ -29,7 +36,13 @@
     <Resource Include="Assets\Countach.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Assets\Lincoln.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Road.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\YellowCruiser.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
