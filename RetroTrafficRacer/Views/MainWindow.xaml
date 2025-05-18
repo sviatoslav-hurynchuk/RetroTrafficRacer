@@ -4,8 +4,7 @@
         xmlns:local="clr-namespace:RetroTrafficRacer.Views"
         Title="Retro Traffic Racer" Height="600" Width="450">
 
-    <Grid>
-        <!-- ContentControl для відображення вигляду -->
-        <ContentControl Content="{Binding CurrentView}" />
+    <Grid  Background ="#FF3A3A5A">
+        <ContentControl Content="{Binding CurrentView}"/>
     </Grid>
 </Window>

@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media.Animation;
 using CommunityToolkit.Mvvm.Input;
+using RetroTrafficRacer.Data;
 using RetroTrafficRacer.Models;
+using RetroTrafficRacer.Views;
 
 namespace RetroTrafficRacer.ViewModels
 {
@@ -18,6 +22,8 @@ namespace RetroTrafficRacer.ViewModels
                         "../Assets/BrownCruiser.png",
                         "../Assets/YellowCruiser.png"
         };
+        private const double RoadLeftBoundary = 0;   
+        private const double RoadRightBoundary = 450; 
 
         private readonly bool[] lanesOccupied = new bool[3];
         private readonly Random _random = new();
@@ -27,6 +33,17 @@ namespace RetroTrafficRacer.ViewModels
         private int _frameCount = 0;
         private double _totalFrameTime = 0;
         private double _averageFps;
+        private Difficulty _currentDifficulty;
+        public Difficulty CurrentDifficulty
+        {
+            get => _currentDifficulty;
+            set
+            {
+                _currentDifficulty = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         public double AverageFps
         {
@@ -71,11 +88,12 @@ namespace RetroTrafficRacer.ViewModels
             set => SetProperty(ref _gameOverVisibility, value);
         }
 
-      
+        private readonly GameDbContext _db = new(); // або передай через DI
+
 
         public PlayerCar Player { get; set; } = new PlayerCar { PositionX = 200, PositionY = 400, Width = 75, Height= 150};
         public ObservableCollection<TrafficCar> Traffic { get; set; } = new();
-        public Road Road { get; } = new Road();
+        public Road Road { get; } = new Road { Speed = 2};
 
         public ICommand RestartViewCommand { get; }
         public ICommand ShowMenuCommand { get; }
@@ -87,11 +105,11 @@ namespace RetroTrafficRacer.ViewModels
 
         public GameViewModel()
         {
+            CurrentDifficulty = GameSettings.Instance.CurrentDifficulty;
             MoveLeftCommand = new RelayCommand(Player.MoveLeft);
             MoveRightCommand = new RelayCommand(Player.MoveRight);
             ShowMenuCommand = new RelayCommand(() => ShowMenuRequested?.Invoke());
             RestartViewCommand = new RelayCommand(() => RestartRequested?.Invoke());
-
             Traffic.Add(new TrafficCar { PositionX = 53, PositionY = -150, Speed = 1, Width = 75, Height = 150 });
             Traffic.Add(new TrafficCar { PositionX = 327, PositionY = -300, Speed = 1, Width = 75, Height = 150 });
             Traffic.Add(new TrafficCar { PositionX = 327, PositionY = -600, Speed = 1, Width = 75, Height = 150 });
@@ -99,7 +117,23 @@ namespace RetroTrafficRacer.ViewModels
             _stopwatch.Start();
             System.Windows.Media.CompositionTarget.Rendering += GameLoop;
         }
-     
+
+        private void SaveScore(int score, Difficulty difficulty)
+        {
+            var currentPlayer = GameSession.CurrentPlayer; // якщо ти зберігаєш гравця тут
+            if (currentPlayer == null) return;
+
+            var scoreEntry = new ScoreEntry
+            {
+                PlayerName = currentPlayer.PlayerName,
+                Score = score,
+                Difficulty = difficulty,
+                DateAchieved = DateTime.Now
+            };
+
+            _db.ScoreEntries.Add(scoreEntry);
+            _db.SaveChanges();
+        }
         private void GameLoop(object? sender, EventArgs e)
         {
             _stopwatch.Stop();
@@ -114,10 +148,7 @@ namespace RetroTrafficRacer.ViewModels
             UpdateDifficulty();
             UpdateFps(frameTime);
         }
-
-
-       
-
+     
         private void UpdateTraffic()
         {
             foreach (var car in Traffic)
@@ -155,19 +186,30 @@ namespace RetroTrafficRacer.ViewModels
         {
             var playerBounds = Player.GetBounds();
 
+            // Колізія з трафіком
             foreach (var car in Traffic)
             {
                 var carBounds = car.GetBounds();
                 if (playerBounds.IntersectsWith(carBounds))
                 {
-                    OnCollision(); // метод, який викликається при зіткненні
-                    break;
+                    OnCollision();
+                    return;
                 }
             }
+
+            // Колізія з краєм дороги
+            if (Player.PositionX < RoadLeftBoundary || Player.PositionX + Player.Width > RoadRightBoundary)
+            {
+                Debug.WriteLine("Гравець вийшов за межі дороги!");
+                OnCollision();
+            }
         }
+
         private void OnCollision()
         {
-            System.Diagnostics.Debug.WriteLine("Зіткнення!");
+            SaveScore(OvertakeCount, CurrentDifficulty);
+
+            Debug.WriteLine("Зіткнення!");
 
             IsGameOverVisibility = Visibility.Visible;
             IsGameOver = true;
@@ -211,16 +253,36 @@ namespace RetroTrafficRacer.ViewModels
             int newLane = freeLanes[_random.Next(freeLanes.Count)];
             car.PositionX = GetXPositionFromLane(newLane);
             car.PositionY = -_random.Next(100, 400);
-            if (_elapsedGameTime > 10)
-                car.Speed = _random.Next(2, 4);
-            else if (_elapsedGameTime > 3)
-                car.Speed = 3; 
-            else
-                car.Speed = 1;
+
+            if (_elapsedGameTime > 3)
+            {
+                ApplyDifficultySettings(car);
+            }
+
             car.ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)];
             lanesOccupied[newLane] = true;
         }
-       
+
+        private void ApplyDifficultySettings(TrafficCar car)
+        {
+            switch (GameSettings.Instance.CurrentDifficulty)
+            {
+                case Difficulty.Easy:
+                    car.Speed = _random.Next(2, 4);
+                    Road.Speed = 4;
+                    break;
+                case Difficulty.Medium:
+                    car.Speed = _random.Next(3, 5);
+                    Road.Speed = 6;
+                    break;
+                case Difficulty.Hard:
+                    car.Speed = _random.Next(5, 6);
+                    Road.Speed = 8;
+                    break;
+            }
+        }
+
+
         private int GetXPositionFromLane(int lane) =>
             lane switch
             {

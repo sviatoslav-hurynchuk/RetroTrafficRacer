@@ -9,6 +9,8 @@ namespace RetroTrafficRacer.Models
 {
     public class PlayerCar : Car
     {
+
+
         public PlayerCar()
         {
             ImageSource = "../Assets/Countach.png"; 
@@ -24,9 +26,9 @@ namespace RetroTrafficRacer.Models
         PositionX += 1;
         OnPropertyChanged(nameof(PositionX)); 
     }
-}
-
     }
+
+}
 
 
 

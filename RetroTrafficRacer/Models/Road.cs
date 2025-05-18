@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -13,6 +14,22 @@ namespace RetroTrafficRacer.Models
         private double _road1Y = 0;
         private double _road2Y = -600;
 
+        public Road()
+        {
+            switch (GameSettings.Instance.CurrentDifficulty)
+            {
+                case Difficulty.Easy:
+                   Speed = 4;
+                    break;
+                case Difficulty.Medium:
+                    Speed = 6;
+                    break;
+                case Difficulty.Hard:
+                    Speed = 8;
+                    break;
+            }
+        }
+        
         public double Road1Y
         {
             get => _road1Y;
@@ -39,7 +56,7 @@ namespace RetroTrafficRacer.Models
             }
         }
 
-        private double _speed = 6;
+        private double _speed;
         public double Speed
         {
             get => _speed;

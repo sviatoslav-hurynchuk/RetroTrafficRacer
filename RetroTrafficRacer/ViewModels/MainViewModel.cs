@@ -1,8 +1,11 @@
-﻿using RetroTrafficRacer.ViewModels;
+﻿using RetroTrafficRacer.Models;
+using RetroTrafficRacer.ViewModels;
 using RetroTrafficRacer.Views;
 
 public class MainViewModel : BaseViewModel
 {
+    private PlayerProfile _playerProfile;
+
     private object _currentView;
 
     public object CurrentView
@@ -13,14 +16,14 @@ public class MainViewModel : BaseViewModel
 
     public MainViewModel()
     {
-        ShowMenu();
+        ShowLogin();
     }
 
     private void ShowGame()
     {
         var gameViewModel = new GameViewModel();
         gameViewModel.ShowMenuRequested += ShowMenu;
-        gameViewModel.RestartRequested += ShowGame; // 🔁 Ось правильна підписка на рестарт
+        gameViewModel.RestartRequested += ShowGame;
 
         CurrentView = new GameView { DataContext = gameViewModel };
     }
@@ -29,7 +32,35 @@ public class MainViewModel : BaseViewModel
     {
         var menuViewModel = new MainMenuViewModel();
         menuViewModel.ShowGameRequested += ShowGame;
+        menuViewModel.ShowSettingsRequested += ShowSettings;
+        menuViewModel.ShowGarageRequested += ShowGarage;
 
         CurrentView = new MainMenuView { DataContext = menuViewModel };
     }
+    private void ShowSettings()
+    {
+        var settingsViewModel = new GameSettingsViewModel();
+        settingsViewModel.SettingsSaved += ShowMenu;
+        CurrentView = new SettingsView { DataContext = settingsViewModel };
+    }
+    private void ShowLogin()
+    {
+        var loginViewModel = new LoginViewModel();
+        loginViewModel.LoginSuccessful += profile =>
+        {
+            _playerProfile = profile;
+            ShowMenu();
+        };
+
+        CurrentView = new LoginView { DataContext = loginViewModel };
+    }
+
+    private void ShowGarage()
+    {
+        var garageViewModel = new GarageViewModel(_playerProfile);
+        garageViewModel.ReturnToMenuRequested += ShowMenu; 
+        CurrentView = new GarageView(_playerProfile){ DataContext = garageViewModel };
+    }
+
+
 }

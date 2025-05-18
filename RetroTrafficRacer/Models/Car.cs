@@ -1,103 +1,125 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Windows;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-public class Car : INotifyPropertyChanged
+using System.Windows; // Rect — в базу не зберігаємо
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace RetroTrafficRacer.Models
 {
-    private double width;
-    public double Width
+    public class Car : INotifyPropertyChanged
     {
-        get => width;
-        set
+        // Первинний ключ
+       
+            public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+
+        public string CarType { get; set; } = string.Empty;
+        public string CarInfo { get; set; } = "";
+        public bool IsOwned { get; set; }
+
+        public int Price { get; set; }  // 🔹 обов’язково
+        private string imageSource;
+        public string ImageSource
         {
-            if (width != value)
+            get => imageSource;
+            set
             {
-                width = value;
-                OnPropertyChanged(nameof(Width));
+                if (imageSource != value)
+                {
+                    imageSource = value;
+                    OnPropertyChanged(nameof(ImageSource));
+                }
             }
         }
-    }
 
-    private double height;
-    public double Height
-    {
-        get => height;
-        set
+        // Основні властивості машини
+        private double width;
+        [NotMapped]
+        public double Width
         {
-            if (height != value)
+            get => width;
+            set
             {
-                height = value;
-                OnPropertyChanged(nameof(Height));
+                if (width != value)
+                {
+                    width = value;
+                    OnPropertyChanged(nameof(Width));
+                }
             }
         }
-    }
 
-
-    private double positionX;
-    public double PositionX
-    {
-        get => positionX;
-        set
+        private double height;
+        [NotMapped]
+        public double Height
         {
-            if (positionX != value)
+            get => height;
+            set
             {
-                positionX = value;
-                OnPropertyChanged(nameof(PositionX));
+                if (height != value)
+                {
+                    height = value;
+                    OnPropertyChanged(nameof(Height));
+                }
             }
         }
-    }
 
-    private double positionY;
-    public double PositionY
-    {
-        get => positionY;
-        set
+        private double speed;
+        [NotMapped] 
+        public double Speed
         {
-            if (positionY != value)
+            get => speed;
+            set
             {
-                positionY = value;
-                OnPropertyChanged(nameof(PositionY));
+                if (speed != value)
+                {
+                    speed = value;
+                    OnPropertyChanged(nameof(Speed));
+                }
             }
         }
-    }
 
-    private double speed;
-    public double Speed
-    {
-        get => speed;
-        set
+        // Властивості позиції зазвичай НЕ зберігають у базі,
+        // але якщо потрібно — можна.
+        private double positionX;
+        [NotMapped]
+        public double PositionX
         {
-            if (speed != value)
+            get => positionX;
+            set
             {
-                speed = value;
-                OnPropertyChanged(nameof(Speed));
+                if (positionX != value)
+                {
+                    positionX = value;
+                    OnPropertyChanged(nameof(PositionX));
+                }
             }
         }
-    }
 
-    private string _imageSource;
-
-    public string ImageSource
-    {
-        get => _imageSource;
-        set
+        private double positionY;
+        [NotMapped]
+        public double PositionY
         {
-            _imageSource = value;
-            OnPropertyChanged(nameof(ImageSource));
+            get => positionY;
+            set
+            {
+                if (positionY != value)
+                {
+                    positionY = value;
+                    OnPropertyChanged(nameof(PositionY));
+                }
+            }
         }
-    }
 
-    public Rect GetBounds()
-{
-    return new Rect(PositionX, PositionY, Width-20, Height-10);
-}
+        
+        public Rect GetBounds()
+        {
+            return new Rect(PositionX, PositionY, Width - 20, Height - 10);
+        }
 
-    public event PropertyChangedEventHandler? PropertyChanged;
-    protected void OnPropertyChanged(string propertyName)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        public event PropertyChangedEventHandler? PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 }
