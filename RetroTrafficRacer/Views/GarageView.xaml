@@ -4,21 +4,21 @@
              xmlns:local="clr-namespace:RetroTrafficRacer.Views"
              xmlns:vm="clr-namespace:RetroTrafficRacer.ViewModels"
              xmlns:converters="clr-namespace:RetroTrafficRacer.Converters"
-                     Height="600" Width="450"
+             Height="600" Width="426"
              Background="#FF1E1E2F">
 
     <UserControl.Resources>
         <Style x:Key="AnimatedButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="Background" Value="#FF1E90FF"/>
-            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Padding" Value="6,3"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="10">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
@@ -37,46 +37,51 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid>
+    <Grid Margin="0,0,0,40">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="40"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Balance -->
         <TextBlock Text="{Binding PlayerMoney, StringFormat='Balance: ${0}'}"
-                   FontSize="20"
+                   FontSize="16"
                    FontWeight="Bold"
                    Foreground="LightGreen"
                    Margin="10"
-                   HorizontalAlignment="Right"/>
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Center"/>
 
         <!-- Car Display -->
-        <Grid Grid.Row="1" Margin="30,0">
+        <Grid Grid.Row="1" Margin="10,5">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="50"/>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="50"/>
             </Grid.ColumnDefinitions>
 
             <!-- Left Arrow -->
-            <Button Grid.Column="0" Content="&lt;" Width="50" Height="50" Command="{Binding PreviousCarCommand}" Style="{StaticResource AnimatedButton}" HorizontalAlignment="Center"/>
+            <Button Grid.Column="0"
+                    Width="35"
+                    Height="35"
+                    Command="{Binding PreviousCarCommand}"
+                    Style="{StaticResource AnimatedButton}"
+                    HorizontalAlignment="Center">
+                <TextBlock Text="&lt;" FontSize="18" FontWeight="Bold"/>
+            </Button>
 
             <!-- Car Image and Name -->
             <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <!-- Car Name -->
                 <TextBlock Text="{Binding CurrentCar.Name}"
-                           FontSize="26"
+                           FontSize="20"
                            FontWeight="Bold"
                            Foreground="White"
-                           Margin="0,0,0,10"
-                           HorizontalAlignment="Center"
-                           TextWrapping="Wrap"/>
-                <!-- Image -->
+                           Margin="0,0,0,5"
+                           HorizontalAlignment="Center"/>
                 <Image Source="{Binding CurrentCar.ImageSource}"
-                       Width="250" Height="120"
-                       HorizontalAlignment="Center" VerticalAlignment="Center">
+                       Width="200" Height="100"
+                       HorizontalAlignment="Center">
                     <Image.Triggers>
                         <EventTrigger RoutedEvent="Image.Loaded">
                             <BeginStoryboard>
@@ -90,45 +95,57 @@
             </StackPanel>
 
             <!-- Right Arrow -->
-            <Button Grid.Column="2" Content="&gt;" Width="50" Height="50" Command="{Binding NextCarCommand}" Style="{StaticResource AnimatedButton}" HorizontalAlignment="Center"/>
+            <Button Grid.Column="2"
+                    Width="35"
+                    Height="35"
+                    Command="{Binding NextCarCommand}"
+                    Style="{StaticResource AnimatedButton}"
+                    HorizontalAlignment="Center">
+                <TextBlock Text="&gt;" FontSize="18" FontWeight="Bold"/>
+            </Button>
         </Grid>
 
-        <!-- Action Buttons and Info -->
-        <StackPanel Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Center" Margin="10">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <!-- Bottom Controls -->
+        <StackPanel Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Center" Margin="5,10">
+            <TextBlock Text="Selected"
+           Visibility="{Binding IsCurrentCarSelected, Converter={StaticResource BoolToVisibilityConverter}}"
+           Foreground="Lime"
+           FontWeight="Bold"
+           FontSize="14"
+           HorizontalAlignment="Center"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,5">
                 <Button Content="Buy"
-                        Width="120"
-                        Height="40"
-                        Margin="10,0"
+                        Width="90"
+                        Height="30"
+                        Margin="5,0"
                         Command="{Binding BuyCarCommand}"
                         Style="{StaticResource AnimatedButton}"
-                        Visibility="{Binding IsCurrentCarOwned, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=False}"/>
+                        Visibility="{Binding CanBuyCurrentCar, Converter={StaticResource BoolToVisibilityConverter}}"/>
 
                 <Button Content="Select"
-                        Width="120"
-                        Height="40"
-                        Margin="10,0"
-                        Command="{Binding SelectCarCommand}"
-                        Style="{StaticResource AnimatedButton}"
-                        Visibility="{Binding IsCurrentCarOwned, Converter={StaticResource BoolToVisibilityConverter}}"/>
-
+        Command="{Binding SelectCarCommand}"
+        IsEnabled="{Binding IsCurrentCarOwned}"
+        Visibility="{Binding IsCurrentCarOwned, Converter={StaticResource BoolToVisibilityConverter}}"
+        Style="{StaticResource AnimatedButton}"/>
                 <Button Content="Back"
-                        Width="100"
-                        Height="40"
-                        Margin="10,0"
+                        Width="80"
+                        Height="30"
+                        Margin="5,0"
                         Command="{Binding BackToMenuCommand}"
                         Style="{StaticResource AnimatedButton}"/>
             </StackPanel>
 
-            <!-- Car Info -->
-            <TextBlock Text="{Binding CarInfo}" 
-                       TextWrapping="Wrap" 
-                       Foreground="LightGray" 
-                       FontStyle="Italic" 
-                       FontSize="14"
-                       Margin="0,5,0,15"
+            <!-- Info -->
+            <TextBlock Text="{Binding CarInfo}"
+                       TextWrapping="Wrap"
+                       Foreground="LightGray"
+                       FontStyle="Italic"
+                       FontSize="12"
                        TextAlignment="Center"
-                       Width="500"/>
+                       Width="400"
+                       MaxHeight="50"
+                       Margin="0,0,0,5"/>
         </StackPanel>
     </Grid>
 </UserControl>

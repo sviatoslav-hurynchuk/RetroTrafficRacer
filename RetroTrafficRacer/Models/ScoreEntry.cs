@@ -7,9 +7,10 @@ namespace RetroTrafficRacer.Models
     {
         [Key]
         public int Id { get; set; }  // Унікальний ідентифікатор запису
+        public int PlayerProfileId { get; set; }
 
         [Required]
-        public string PlayerName { get; set; }  // Ім'я гравця
+        public virtual PlayerProfile PlayerProfile { get; set; }
 
         [Required]
         public int Score { get; set; }  // Результат / Бал

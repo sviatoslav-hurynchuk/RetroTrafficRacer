@@ -1,24 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.EntityFrameworkCore;
 using RetroTrafficRacer.Data;
 using RetroTrafficRacer.Models;
-using System.Windows.Input;
-using System.Windows;
-
 
 namespace RetroTrafficRacer.ViewModels
 {
     public class LoginViewModel : BaseViewModel
     {
         private readonly GameDbContext _db = new();
-
-        public event Action<PlayerProfile> LoginSuccessful;
-
 
         private string _playerName;
         public string PlayerName
@@ -28,45 +21,72 @@ namespace RetroTrafficRacer.ViewModels
         }
 
         public ICommand LoginCommand { get; }
-        public ICommand QuitCommand => new RelayCommand(Quit);
+        public ICommand QuitCommand { get; }
+
+        public event Action<PlayerProfile>? LoginSuccessful;
 
         public LoginViewModel()
         {
             LoginCommand = new RelayCommand(Login);
+            QuitCommand = new RelayCommand(Quit);
         }
 
         private void Login()
         {
-            if (string.IsNullOrWhiteSpace(PlayerName)) return;
-
-            var existingPlayer = _db.PlayerProfiles.FirstOrDefault(p => p.PlayerName == PlayerName);
-            PlayerProfile newProfile = null;
-
-            if (existingPlayer == null)
+            if (string.IsNullOrWhiteSpace(PlayerName))
             {
-                newProfile = new PlayerProfile
-                {
-                    PlayerName = PlayerName,
-                    Money = 0
-                };
-                _db.PlayerProfiles.Add(newProfile);
-                _db.SaveChanges();
+                MessageBox.Show("Будь ласка, введіть ім'я гравця.", "Помилка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
             }
 
-            GameSession.CurrentPlayer = existingPlayer ?? newProfile;
-            LoginSuccessful?.Invoke(existingPlayer);
+            // Шукаємо гравця з усіма потрібними навігаційними властивостями
+            var player = _db.PlayerProfiles
+                .Include(p => p.OwnedCars)
+                .Include(p => p.SelectedCar)
+                .FirstOrDefault(p => p.PlayerName == PlayerName);
 
+            if (player == null)
+            {
+                // Якщо гравець не знайдений - створюємо нового
+                var firstCar = _db.Cars.FirstOrDefault();
 
-            // TODO: Перехід до головного меню або наступного вікна
+                if (firstCar == null)
+                {
+                    MessageBox.Show("Помилка: В базі даних немає жодної машини.", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                player = new PlayerProfile
+                {
+                    PlayerName = PlayerName,
+                    Money = 0,
+                    SelectedCarId = firstCar.Id,
+                    OwnedCars = new List<OwnedCar>
+    {
+        new OwnedCar { CarId = 1 }
+    }
+                };
+
+                // Додаємо профіль до БД
+                _db.PlayerProfiles.Add(player);
+                _db.SaveChanges();
+
+                // Завантажуємо створеного профіля з усіма зв'язками (щоб уникнути проблем з навігаційними властивостями)
+                player = _db.PlayerProfiles
+                    .Include(p => p.OwnedCars)
+                    .Include(p => p.SelectedCar)
+                    .FirstOrDefault(p => p.PlayerName == PlayerName)!;
+            }
+
+            // Зберігаємо поточного гравця у сесії гри
+            GameSession.Instance.CurrentPlayer = player;
+
+            LoginSuccessful?.Invoke(player);
         }
+
         private void Quit()
         {
-            Application.Current.Shutdown(); // Закриває програму
-        }
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            Application.Current.Shutdown();
         }
     }
 }

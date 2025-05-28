@@ -14,7 +14,9 @@
     <None Remove="Assets\Chrysler.png" />
     <None Remove="Assets\ChryslerConvertible.png" />
     <None Remove="Assets\Countach.png" />
+    <None Remove="Assets\Ford.png" />
     <None Remove="Assets\Lincoln.png" />
+    <None Remove="Assets\Porsche.png" />
     <None Remove="Assets\Road.png" />
     <None Remove="Assets\YellowCruiser.png" />
   </ItemGroup>
@@ -42,7 +44,13 @@
     <Resource Include="Assets\Countach.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Assets\Ford.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Lincoln.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Porsche.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Road.png">

@@ -1,14 +1,19 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace RetroTrafficRacer.Models
 {
-    public static class GameSession
+    public class GameSession
     {
-        public static PlayerProfile CurrentPlayer { get; set; }
-    }
+        private static GameSession? _instance;
 
+        // Публічний доступ до єдиного екземпляру
+        public static GameSession Instance => _instance ??= new GameSession();
+
+        // Приватний конструктор — щоб заборонити створення ззовні
+        private GameSession() { }
+
+        public PlayerProfile? CurrentPlayer { get; set; }
+
+        public Car? CurrentCar { get; set; } // Додай, якщо потрібно оновлювати машину глобально
+    }
 }

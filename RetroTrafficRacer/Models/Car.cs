@@ -9,16 +9,43 @@ namespace RetroTrafficRacer.Models
     public class Car : INotifyPropertyChanged
     {
         // Первинний ключ
-       
-            public int Id { get; set; }
+
+        public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-
         public string CarType { get; set; } = string.Empty;
-        public string CarInfo { get; set; } = "";
-        public bool IsOwned { get; set; }
+        public string CarInfo { get; set; } = string.Empty;
+        public int Price { get; set; }
+        private bool _isOwned { get; set; }
+        [NotMapped]
+        public bool IsOwned
+        {
+            get => _isOwned;
+            set
+            {
+                if (_isOwned != value)
+                {
+                    _isOwned = value;
+                    OnPropertyChanged(nameof(IsOwned));
+                }
+            }
+        }
+       
 
-        public int Price { get; set; }  // 🔹 обов’язково
-        private string imageSource;
+        private bool _isSelected;
+        [NotMapped]
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set
+            {
+                if (_isSelected != value)
+                {
+                    _isSelected = value;
+                    OnPropertyChanged(nameof(IsSelected));
+                }
+            }
+        }
+        private string imageSource = string.Empty;
         public string ImageSource
         {
             get => imageSource;
@@ -113,7 +140,7 @@ namespace RetroTrafficRacer.Models
         
         public Rect GetBounds()
         {
-            return new Rect(PositionX, PositionY, Width - 20, Height - 10);
+            return new Rect(PositionX, PositionY, Width - 15, Height - 10);
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
