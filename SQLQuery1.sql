@@ -1,1 +1,1 @@
-﻿select * from OwnedCars
+﻿select * from PlayerProfiles

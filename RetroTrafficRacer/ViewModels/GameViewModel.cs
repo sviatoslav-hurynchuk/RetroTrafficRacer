@@ -101,6 +101,8 @@ namespace RetroTrafficRacer.ViewModels
         public ICommand MoveRightCommand { get; private set; }
         public ICommand RestartViewCommand { get; private set; }
         public ICommand ShowMenuCommand { get; private set; }
+        public ICommand TogglePauseCommand { get; private set; }
+
 
         public event Action RestartRequested;
         public event Action ShowMenuRequested;
@@ -111,12 +113,67 @@ namespace RetroTrafficRacer.ViewModels
             MoveRightCommand = new RelayCommand(Player.MoveRight);
             RestartViewCommand = new RelayCommand(() => RestartRequested?.Invoke());
             ShowMenuCommand = new RelayCommand(() => ShowMenuRequested?.Invoke());
+            TogglePauseCommand = new RelayCommand(TogglePause);
         }
 
         #endregion
 
         #region Game Loop and State
 
+        
+        private string _gameOverMessage;
+        public string GameOverMessage
+        {
+            get => _gameOverMessage;
+            set => SetProperty(ref _gameOverMessage, value);
+        }
+
+        private bool _isNewRecord;
+        public bool IsNewRecord
+        {
+            get => _isNewRecord;
+            set => SetProperty(ref _isNewRecord, value);
+        }
+
+        private int _earnedMoney;
+        public int EarnedMoney
+        {
+            get => _earnedMoney;
+            set => SetProperty(ref _earnedMoney, value);
+        }
+        private int _currentMoney;
+        public int CurrentMoney
+        {
+            get => _currentMoney;
+            set => SetProperty(ref _currentMoney, value);
+        }
+
+
+
+        private void CalculateReward()
+        {
+            double baseReward = _elapsedGameTime + OvertakeCount;
+            double difficultyMultiplier = GetDifficultyMultiplier(CurrentDifficulty); // Easy: 1.0, Medium: 1.5, Hard: 2.0
+            EarnedMoney = (int)(baseReward * difficultyMultiplier);
+        }
+        private double GetDifficultyMultiplier(Difficulty difficulty)
+        {
+            return difficulty switch
+            {
+                Difficulty.Easy => 1.0,
+                Difficulty.Medium => 1.5,
+                Difficulty.Hard => 2.0,
+                _ => 1.0
+            };
+        }
+
+
+        private Visibility _gameOverVisibility = Visibility.Collapsed;
+        public Visibility IsGameOverVisibility
+        {
+            get => _gameOverVisibility;
+            set => SetProperty(ref _gameOverVisibility, value);
+        }
         private bool _isGameOver;
         public bool IsGameOver
         {
@@ -129,19 +186,28 @@ namespace RetroTrafficRacer.ViewModels
                 }
             }
         }
-
-        private Visibility _gameOverVisibility = Visibility.Collapsed;
-        public Visibility IsGameOverVisibility
-        {
-            get => _gameOverVisibility;
-            set => SetProperty(ref _gameOverVisibility, value);
-        }
-
         private bool _isPaused;
         public bool IsPaused
         {
             get => _isPaused;
-            set => SetProperty(ref _isPaused, value);
+            set{
+                if (SetProperty(ref _isPaused, value))
+                {
+                    PauseOverlayVisibility = value ? Visibility.Visible : Visibility.Collapsed;
+                }
+            }
+        }
+        
+        private Visibility _pauseOverlayVisibility = Visibility.Collapsed;
+        public Visibility PauseOverlayVisibility
+        {
+            get => _pauseOverlayVisibility;
+            set => SetProperty(ref _pauseOverlayVisibility, value);
+        }
+
+        private void TogglePause()
+        {
+            IsPaused = !IsPaused;
         }
 
         private Difficulty _currentDifficulty;
@@ -177,6 +243,8 @@ namespace RetroTrafficRacer.ViewModels
 
         private void GameLoop(object? sender, EventArgs e)
         {
+            if (IsPaused) return;
+
             _stopwatch.Stop();
             var frameTime = _stopwatch.Elapsed.TotalSeconds;
             _stopwatch.Restart();
@@ -248,9 +316,59 @@ namespace RetroTrafficRacer.ViewModels
 
         private void OnCollision()
         {
+            CalculateReward();
+
+            int finalReward = EarnedMoney;
+            IsNewRecord = false;
+
+            var currentPlayer = GameSession.Instance.CurrentPlayer;
+            if (currentPlayer == null) return;
+
+            // Отримати попередній рекорд на цій складності
+            var bestScore = _db.ScoreEntries
+                .Where(s => s.PlayerProfileId == currentPlayer.PlayerProfileId && s.Difficulty == CurrentDifficulty)
+                .OrderByDescending(s => s.Score)
+                .Select(s => s.Score)
+                .FirstOrDefault();
+
+            if (OvertakeCount > bestScore)
+            {
+                // Новий рекорд – додати 25% до винагороди
+                int bonus = (int)(EarnedMoney * 0.25);
+                finalReward += bonus;
+                IsNewRecord = true;
+                GameOverMessage = $"Зароблені гроші: {EarnedMoney} + {bonus} (новий рекорд!)";
+            }
+            else
+            {
+                GameOverMessage = $"Зароблені гроші: {EarnedMoney}";
+            }
+
+            // Оновити гроші в профілі
+            currentPlayer.Money += finalReward;
+            CurrentMoney = currentPlayer.Money;
+
+            SavePlayerProfile();
+
             SaveScore(OvertakeCount, CurrentDifficulty);
+            EarnedMoney = finalReward;
+
             IsGameOver = true;
             CompositionTarget.Rendering -= GameLoop;
+        }
+
+        private void SavePlayerProfile()
+        {
+            using (var context = new GameDbContext())
+            {
+                var player = context.PlayerProfiles.FirstOrDefault(p => p.PlayerProfileId == GameSession.Instance.CurrentPlayer.PlayerProfileId);
+                if (player != null)
+                {
+                    player.Money = GameSession.Instance.CurrentPlayer.Money;
+                    player.SelectedCarId = GameSession.Instance.CurrentPlayer.SelectedCarId;
+                    context.SaveChanges();
+                }
+            }
         }
 
         private void ResetCarPosition(TrafficCar car)

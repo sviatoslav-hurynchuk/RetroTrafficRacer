@@ -173,7 +173,6 @@ namespace RetroTrafficRacer.ViewModels
         }
 
 
-        private bool CanBuyCar => CanBuyCurrentCar;
         private bool CanSelectCar => CurrentCar != null && CurrentCar.IsOwned;
 
         private void ShowPreviousCar()

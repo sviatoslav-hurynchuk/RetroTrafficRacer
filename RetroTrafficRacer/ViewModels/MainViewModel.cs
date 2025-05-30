@@ -34,6 +34,8 @@ public class MainViewModel : BaseViewModel
         menuViewModel.ShowGameRequested += ShowGame;
         menuViewModel.ShowSettingsRequested += ShowSettings;
         menuViewModel.ShowGarageRequested += ShowGarage;
+        menuViewModel.LogOutRequested += ShowLogin;
+        menuViewModel.ShowLeaderboardRequested += ShowLeaderboard;
 
         CurrentView = new MainMenuView { DataContext = menuViewModel };
     }
@@ -54,7 +56,12 @@ public class MainViewModel : BaseViewModel
 
         CurrentView = new LoginView { DataContext = loginViewModel };
     }
-
+    private void ShowLeaderboard()
+    {
+        var leaderboardViewModel = new LeaderboardViewModel();
+        leaderboardViewModel.RequestNavigateToMenu += ShowMenu;
+        CurrentView = new LeaderboardView { DataContext = leaderboardViewModel };
+    }
     private void ShowGarage()
     {
         var garageViewModel = new GarageViewModel(_playerProfile);

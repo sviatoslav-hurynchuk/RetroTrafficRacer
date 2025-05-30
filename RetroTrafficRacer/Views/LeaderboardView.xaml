@@ -1,0 +1,63 @@
+﻿<UserControl x:Class="RetroTrafficRacer.Views.LeaderboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+
+    <Grid Background="#FF3A3A5A" Margin="20">
+        <StackPanel>
+            <TextBlock Text="Leaderboard"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20" />
+
+            <DataGrid ItemsSource="{Binding TopScores}"
+          AutoGenerateColumns="False"
+          HeadersVisibility="Column"
+          CanUserAddRows="False"
+          Background="White"
+          Margin="0,0,0,20"
+          IsReadOnly="True"
+          SelectionMode="Single"
+          SelectionUnit="FullRow"
+          IsHitTestVisible="False"
+          Focusable="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Player" Binding="{Binding PlayerProfile.PlayerName}" Width="*" />
+                    <DataGridTextColumn Header="Score" Binding="{Binding Score}" Width="Auto" />
+                    <DataGridTextColumn Header="Difficulty" Binding="{Binding Difficulty}" Width="Auto" />
+                    <DataGridTextColumn Header="Date" Binding="{Binding DateAchieved, StringFormat=d}" Width="Auto" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Button Content="Back to Menu"
+                    Command="{Binding NavigateToMenuCommand}"
+                    Width="150"
+                    Height="40"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Background="#FF1E90FF"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" ShadowDepth="4" BlurRadius="8" />
+                </Button.Effect>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -6,7 +6,8 @@
         Focusable="True"
         KeyDown="Window_KeyDown"
         KeyUp="Window_KeyUp"
-        Loaded="Window_Loaded">
+             Background="#9a9a9a"
+    Loaded="Window_Loaded">
 
     <UserControl.Resources>
         <converters:DifficultyToBrushConverter x:Key="DifficultyColorConverter"/>
@@ -126,6 +127,27 @@
                        Foreground="White"
                        Canvas.Left="154"
                        Canvas.Top="144" />
+         
+
+            <TextBlock Text="{Binding GameOverMessage}"
+           FontSize="20"
+           FontWeight="Bold"
+           Foreground="Gold"
+           Canvas.Left="30"
+           Canvas.Top="375" />
+
+            <TextBlock Text="Поточний баланс:"
+           FontSize="24"
+           Foreground="White"
+           Canvas.Left="30"
+           Canvas.Top="430" />
+
+            <TextBlock Text="{Binding CurrentMoney}"
+           FontSize="28"
+           FontWeight="Bold"
+           Foreground="LightGreen"
+           Canvas.Left="235"
+           Canvas.Top="425" />
 
             <Button Content="Спробувати знову"
                     Width="220" Height="60" 
@@ -150,6 +172,24 @@
                     Padding="10"
                     Canvas.Left="154" Canvas.Top="300"
                     Command="{Binding ShowMenuCommand}" />
+        </Canvas>
+        <Canvas x:Name="PauseOverlay" Panel.ZIndex="100" Background="#88000000"
+        Visibility="{Binding PauseOverlayVisibility}" Width="450" Height="600">
+
+            <TextBlock Text="Гра на паузі"
+                   FontSize="36"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                Canvas.Left="115" Canvas.Top="215"
+
+                   Margin="0,0,0,20"/>
+                <Button Content="Продовжити"
+                Command="{Binding TogglePauseCommand}"
+                                           Canvas.Left="154" Canvas.Top="300"
+
+                Width="150" Height="40"/>
+            
+
         </Canvas>
 
     </Canvas>

@@ -15,20 +15,28 @@ namespace RetroTrafficRacer.ViewModels
         public event Action ShowGameRequested;
         public event Action ShowSettingsRequested;
         public event Action ShowGarageRequested;
+        public event Action LogOutRequested;
+        public event Action ShowLeaderboardRequested;
 
         public ICommand ShowGameCommand { get; }
         public ICommand ShowSettingsCommand { get; }
         public ICommand ShowGarageCommand { get; }
+        public ICommand ShowLeaderboardCommand { get; }
+
         public ICommand QuitCommand { get; }
         public ICommand AddMoneyCommand { get; }
+        public ICommand LogOutCommand { get; }
 
         public MainMenuViewModel()
         {
             ShowGameCommand = new RelayCommand(OnShowGameRequested);
             ShowSettingsCommand = new RelayCommand(OnShowSettingsRequested);
             ShowGarageCommand = new RelayCommand(OnShowGarageRequested);
+            ShowLeaderboardCommand = new RelayCommand(OnShowLeaderboardRequested);
             QuitCommand = new RelayCommand(QuitGame);
             AddMoneyCommand = new RelayCommand(AddMoney);
+            LogOutCommand = new RelayCommand(LogOut);
+
         }
 
         public int Balance
@@ -65,6 +73,14 @@ namespace RetroTrafficRacer.ViewModels
         private void OnShowGameRequested() => ShowGameRequested?.Invoke();
         private void OnShowSettingsRequested() => ShowSettingsRequested?.Invoke();
         private void OnShowGarageRequested() => ShowGarageRequested?.Invoke();
+        private void OnShowLeaderboardRequested() => ShowLeaderboardRequested?.Invoke();
         private void QuitGame() => Application.Current.Shutdown();
+        private void LogOut()
+        {
+            GameSession.Instance.CurrentPlayer = null;
+
+            LogOutRequested?.Invoke();
+        }
+
     }
 }

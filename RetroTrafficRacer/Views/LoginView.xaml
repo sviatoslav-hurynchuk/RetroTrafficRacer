@@ -6,7 +6,9 @@
              xmlns:local="clr-namespace:RetroTrafficRacer.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <StackPanel Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+   
+    <StackPanel Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            FocusManager.FocusedElement="{Binding ElementName=LoginBox}">
         <TextBlock Text="Retro Traffic Racer" 
                        FontSize="36" 
                        FontWeight="Bold" 
@@ -18,8 +20,12 @@
                    Margin="0,0,0,10" 
                    Foreground="White"
                    HorizontalAlignment="Center"/>
-        <TextBox Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}" Width="200"/>
-        
+        <TextBox  x:Name="LoginBox" Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}" Width="200">
+            <TextBox.InputBindings>
+                <KeyBinding Key="Enter" Command="{Binding LoginCommand}" />
+            </TextBox.InputBindings>
+        </TextBox>
+
         <Button Content="Submit"
                 Height="30"
         BorderThickness="0"

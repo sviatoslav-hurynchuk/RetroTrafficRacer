@@ -124,6 +124,9 @@
                         Visibility="{Binding CanBuyCurrentCar, Converter={StaticResource BoolToVisibilityConverter}}"/>
 
                 <Button Content="Select"
+                         Width="80"
+                        Height="30"
+                        Margin="5,0"
         Command="{Binding SelectCarCommand}"
         IsEnabled="{Binding IsCurrentCarOwned}"
         Visibility="{Binding IsCurrentCarOwned, Converter={StaticResource BoolToVisibilityConverter}}"

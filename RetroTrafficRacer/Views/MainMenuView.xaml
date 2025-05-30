@@ -134,6 +134,31 @@
                     <DropShadowEffect Color="Black" ShadowDepth="4" BlurRadius="8" />
                 </Button.Effect>
             </Button>
+            <Button Content="Leaderboard" 
+        Command="{Binding ShowLeaderboardCommand}" 
+        Width="110" Height="30" 
+        FontSize="18"
+        FontWeight="SemiBold"
+        Background="#3CB371" 
+        Foreground="White" 
+        BorderThickness="0"
+        Cursor="Hand"
+        Padding="10"
+        Margin="0,10">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                    CornerRadius="10"
+                    BorderBrush="{TemplateBinding BorderBrush}" 
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" ShadowDepth="4" BlurRadius="8" />
+                </Button.Effect>
+            </Button>
 
             <Button Content="Quit Game" 
         Command="{Binding QuitCommand}" 
@@ -141,6 +166,33 @@
         FontSize="18"
         FontWeight="SemiBold"
         Background="#8B0000" 
+        Foreground="White" 
+        BorderThickness="0"
+        Cursor="Hand"
+        Padding="10"
+        Margin="0,20,0,0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                    CornerRadius="10"
+                    BorderBrush="{TemplateBinding BorderBrush}" 
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" ShadowDepth="4" BlurRadius="8" />
+                </Button.Effect>
+            </Button>
+            <Button Content="Log Out" 
+        Command="{Binding LogOutCommand}" 
+        HorizontalAlignment="Left"
+
+        Width="90" Height="30" 
+        FontSize="18"
+        FontWeight="SemiBold"
+        Background="#FF4500" 
         Foreground="White" 
         BorderThickness="0"
         Cursor="Hand"
