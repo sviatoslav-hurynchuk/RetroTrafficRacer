@@ -10,21 +10,29 @@ namespace RetroTrafficRacer.Models
 {
     public class PlayerCar : Car
     {
-        
 
-        public PlayerCar()
+        public double MaxSpeed { get; set; } = 9;
+
+        public void Accelerate(double amount)
         {
-           //ImageSource = "../Assets/Countach.png"; 
+            Speed = Math.Min(Speed + amount, MaxSpeed);
         }
+
+        public void Decelerate(double amount)
+        {
+            Speed = Math.Max(Speed - amount, 0);
+        }
+
+        public PlayerCar(){ }
         public void MoveLeft()
     {
-        PositionX -= Speed;
+        PositionX -= TurnSpeed;
         OnPropertyChanged(nameof(PositionX));
     }
 
     public void MoveRight()
     {
-        PositionX += Speed;
+        PositionX += TurnSpeed;
         OnPropertyChanged(nameof(PositionX)); 
     }
     }

@@ -15,6 +15,7 @@
                        Margin="0,0,0,20" />
 
             <DataGrid ItemsSource="{Binding TopScores}"
+                        Width="400"
           AutoGenerateColumns="False"
           HeadersVisibility="Column"
           CanUserAddRows="False"
@@ -26,8 +27,9 @@
           IsHitTestVisible="False"
           Focusable="False">
                 <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="30" />
                     <DataGridTextColumn Header="Player" Binding="{Binding PlayerProfile.PlayerName}" Width="*" />
-                    <DataGridTextColumn Header="Score" Binding="{Binding Score}" Width="Auto" />
+                    <DataGridTextColumn Header="Score" Binding="{Binding Score, StringFormat={}{0:0}}" Width="Auto"/>
                     <DataGridTextColumn Header="Difficulty" Binding="{Binding Difficulty}" Width="Auto" />
                     <DataGridTextColumn Header="Date" Binding="{Binding DateAchieved, StringFormat=d}" Width="Auto" />
                 </DataGrid.Columns>

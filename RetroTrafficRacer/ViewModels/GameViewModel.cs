@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Media3D;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
 using RetroTrafficRacer.Data;
@@ -27,16 +28,14 @@ namespace RetroTrafficRacer.ViewModels
             "../Assets/BrownCruiser.png",
             "../Assets/YellowCruiser.png"
         };
-
         private const double RoadLeftBoundary = 0;
         private const double RoadRightBoundary = 450;
 
         private readonly bool[] lanesOccupied = new bool[3];
+        private readonly List<double> _lanePositions = new() { 53, 200, 327 };
 
-        public ObservableCollection<TrafficCar> Traffic { get; set; } = new();
         public Road Road { get; } = new() { Speed = 2 };
         public PlayerCar Player { get; set; }
-
         private double _elapsedGameTime = 0;
         private int _frameCount = 0;
         private double _totalFrameTime = 0;
@@ -47,7 +46,7 @@ namespace RetroTrafficRacer.ViewModels
 
             InitializePlayerCar();
             InitializeCommands();
-            InitializeTraffic();
+            InitializeTrafficPool();
 
             _stopwatch.Start();
             CompositionTarget.Rendering += GameLoop;
@@ -87,12 +86,10 @@ namespace RetroTrafficRacer.ViewModels
                 PositionY = 400,
                 Width = 62,
                 Height = 124,
-                Speed = 1,
-                ImageSource = selectedCar?.ImageSource ?? "../Assets/DefaultCar.png"
+                TurnSpeed = 1,
+                ImageSource = selectedCar?.ImageSource ?? "../Assets/Countach.png"
             };
         }
-
-
         #endregion
 
         #region Commands
@@ -207,7 +204,7 @@ namespace RetroTrafficRacer.ViewModels
 
         private void TogglePause()
         {
-            IsPaused = !IsPaused;
+            if (!IsGameOver)IsPaused = !IsPaused;
         }
 
         private Difficulty _currentDifficulty;
@@ -224,21 +221,14 @@ namespace RetroTrafficRacer.ViewModels
             set => SetProperty(ref _averageFps, value);
         }
 
-        private int _overtakeCount = -1;
+        private double _overtakeCount = 0;
         private bool overtakeLock = false;
         private bool bumperOvertakeLock = false;
 
-        public int OvertakeCount
+        public double OvertakeCount
         {
             get => _overtakeCount;
             set => SetProperty(ref _overtakeCount, value);
-        }
-
-        private int _bumperOvertakeCount = -1;
-        public int BumperOvertakeCount
-        {
-            get => _bumperOvertakeCount;
-            set => SetProperty(ref _bumperOvertakeCount, value);
         }
 
         private void GameLoop(object? sender, EventArgs e)
@@ -250,9 +240,19 @@ namespace RetroTrafficRacer.ViewModels
             _stopwatch.Restart();
 
             _elapsedGameTime += frameTime;
+            Player.SpeedInKm = Player.Speed * 15;
+
+            // КРОК 5: Обробка натискань
+            if (Keyboard.IsKeyDown(Key.W)) // або твоя кнопка
+                Player.Accelerate(0.1);
+            else if (Keyboard.IsKeyDown(Key.S)) // або твоя кнопка
+                Player.Decelerate(0.05);
+
+
+          
 
             UpdateTraffic();
-            Road.Update();
+            Road.Update(Player.Speed);
             CheckCollisions();
             UpdateFps(frameTime);
         }
@@ -261,39 +261,157 @@ namespace RetroTrafficRacer.ViewModels
 
         #region Traffic and Collision
 
-        private void InitializeTraffic()
+        private int PoolSize = 6;
+        private double MinVerticalSpacing = 370;
+        public ObservableCollection<TrafficCar> Traffic { get; private set; } = new();
+
+        private void InitializeTrafficPool()
         {
-            Traffic.Add(new TrafficCar { PositionX = 53, PositionY = -150, Speed = 1, Width = 75, Height = 150 });
-            Traffic.Add(new TrafficCar { PositionX = 327, PositionY = -300, Speed = 1, Width = 75, Height = 150 });
-            Traffic.Add(new TrafficCar { PositionX = 327, PositionY = -600, Speed = 1, Width = 75, Height = 150 });
+            InitializePoolSize();
+            Traffic.Clear();
+            for (int i = 0; i < PoolSize; i++)
+            {
+                var car = new TrafficCar
+                {
+                    PositionX = 53,
+                    PositionY = -150,
+                    Speed = 1,
+                    Width = 75,
+                    Height = 150,
+                    ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)]
+                };
+                Traffic.Add(car);
+            }
+
+            ActivateInitialTraffic(10);
         }
+        public void InitializePoolSize()
+        {
+            PoolSize = CurrentDifficulty switch
+            {
+                Difficulty.Easy => 4,
+                Difficulty.Medium => 8,
+                Difficulty.Hard => 12,
+                _ => 6
+            };
+        }
+        private void ActivateInitialTraffic(int count)
+        {
+            int maxAttempts = 100;
+            int activated = 0;
+            int attempts = 0;
+
+            while (activated < count && attempts < maxAttempts)
+            {
+                var car = Traffic.FirstOrDefault(c => c.PositionY == -150); // ще не активований
+                if (car == null) break;
+
+                double newX = _lanePositions[_random.Next(_lanePositions.Count)];
+                double newY = -_random.Next(300, 1200);
+
+                car.PositionX = newX;
+                car.PositionY = newY;
+
+                var bounds = car.GetBounds();
+                bool overlaps = Traffic.Any(other =>
+                    other != car &&
+                    Math.Abs(other.PositionY - car.PositionY) < MinVerticalSpacing &&
+                    other.GetBounds().IntersectsWith(bounds));
+
+                if (!overlaps)
+                {
+                    car.Speed = _random.Next(1, 4);
+                    car.ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)];
+                    activated++;
+                }
+
+                attempts++;
+            }
+        }
+
+        private const double MinGap = 180; // мінімальна відстань по Y між машинами
 
         private void UpdateTraffic()
         {
-            foreach (var car in Traffic)
+            foreach (var car in Traffic.ToList())
             {
-                car.MoveDown();
+                // Знайти авто безпосередньо попереду в тій же смузі (lane)
+                var carAhead = Traffic
+                    .Where(other => other != car && other.PositionX == car.PositionX && other.PositionY < car.PositionY)
+                    .OrderByDescending(other => other.PositionY)
+                    .FirstOrDefault();
+
+                if (carAhead != null)
+                {
+                    double gap = car.PositionY - carAhead.PositionY;
+
+                    if (gap < MinGap)
+                    {
+                        // Якщо занадто близько - зменшити швидкість, щоб не накладатися
+                        car.Speed = Math.Min(car.Speed, carAhead.Speed);
+                    }
+                    else
+                    {
+                        // Можна плавно збільшувати швидкість до базової
+                        car.Speed = Math.Min(car.Speed + 0.1, 3); // наприклад
+                    }
+                }
+
+                car.UpdatePosition(Player.Speed);
 
                 if (car.PositionY < Player.PositionY && !overtakeLock)
                 {
-                    OvertakeCount++;
+                    OvertakeCount += Player.Speed;
                     overtakeLock = true;
                 }
 
                 if (car.PositionX == Player.PositionX && !bumperOvertakeLock)
                 {
-                    OvertakeCount += 10;
+                    OvertakeCount += 10+Player.Speed;
                     bumperOvertakeLock = true;
                 }
 
-                if (car.PositionY > 800)
+                if (car.PositionY > 1000)
                 {
-                    ResetCarPosition(car);
+                    TryRespawnTrafficCarFromPool(car);
                     overtakeLock = false;
                     bumperOvertakeLock = false;
                 }
             }
         }
+
+
+        private void TryRespawnTrafficCarFromPool(TrafficCar car)
+        {
+            int maxAttempts = 10;
+
+            for (int attempt = 0; attempt < maxAttempts; attempt++)
+            {
+                double newX = _lanePositions[_random.Next(_lanePositions.Count)];
+                double newY = -_random.Next(500, 1200);
+
+                car.PositionX = newX;
+                car.PositionY = newY;
+
+                var bounds = car.GetBounds();
+                bool overlaps = Traffic.Any(other =>
+                    other != car &&
+                    Math.Abs(other.PositionY - car.PositionY) < MinVerticalSpacing &&
+                    other.GetBounds().IntersectsWith(bounds));
+
+                if (!overlaps)
+                {
+                    car.Speed = _random.Next(1, 4);
+                    car.ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)];
+                    return;
+                }
+            }
+
+            car.PositionY = -150; // відправити назад в "резерв"
+        }
+
+
+
 
         private void CheckCollisions()
         {
@@ -333,7 +451,6 @@ namespace RetroTrafficRacer.ViewModels
 
             if (OvertakeCount > bestScore)
             {
-                // Новий рекорд – додати 25% до винагороди
                 int bonus = (int)(EarnedMoney * 0.25);
                 finalReward += bonus;
                 IsNewRecord = true;
@@ -371,25 +488,6 @@ namespace RetroTrafficRacer.ViewModels
             }
         }
 
-        private void ResetCarPosition(TrafficCar car)
-        {
-            int oldLane = GetLaneFromX(car.PositionX);
-            if (oldLane != -1) lanesOccupied[oldLane] = false;
-
-            var freeLanes = Enumerable.Range(0, lanesOccupied.Length).Where(i => !lanesOccupied[i]).ToList();
-            if (freeLanes.Count == 0) return;
-
-            int newLane = freeLanes[_random.Next(freeLanes.Count)];
-            car.PositionX = GetXPositionFromLane(newLane);
-            car.PositionY = -_random.Next(100, 400);
-
-            if (_elapsedGameTime > 3)
-                ApplyDifficultySettings(car);
-
-            car.ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)];
-            lanesOccupied[newLane] = true;
-        }
-
         #endregion
 
         #region Difficulty, Score, Utils
@@ -399,21 +497,21 @@ namespace RetroTrafficRacer.ViewModels
             switch (CurrentDifficulty)
             {
                 case Difficulty.Easy:
-                    car.Speed = _random.Next(2, 4);
-                    Road.Speed = 4;
+                    car.Speed = _random.Next(5, 6);
+                  //  Road.Speed = 4;
                     break;
                 case Difficulty.Medium:
                     car.Speed = _random.Next(3, 5);
-                    Road.Speed = 6;
+                    //Road.Speed = 6;
                     break;
                 case Difficulty.Hard:
-                    car.Speed = _random.Next(5, 6);
-                    Road.Speed = 8;
+                    car.Speed = _random.Next(2, 4);
+                   // Road.Speed = 8;
                     break;
             }
         }
 
-        private void SaveScore(int score, Difficulty difficulty)
+        private void SaveScore(double score, Difficulty difficulty)
         {
             var currentPlayer = GameSession.Instance.CurrentPlayer;
             if (currentPlayer == null) return;

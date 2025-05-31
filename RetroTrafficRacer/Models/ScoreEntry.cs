@@ -7,13 +7,15 @@ namespace RetroTrafficRacer.Models
     {
         [Key]
         public int Id { get; set; }  // Унікальний ідентифікатор запису
+        public int Rank { get; set; } // ← Це буде порядковий номер
+
         public int PlayerProfileId { get; set; }
 
         [Required]
         public virtual PlayerProfile PlayerProfile { get; set; }
 
         [Required]
-        public int Score { get; set; }  // Результат / Бал
+        public double Score { get; set; }  // Результат / Бал
 
         [Required]
         public Difficulty Difficulty { get; set; }  // Складність, на якій грав гравець

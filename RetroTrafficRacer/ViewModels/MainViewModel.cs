@@ -1,4 +1,5 @@
-﻿using RetroTrafficRacer.Models;
+﻿using System.Windows;
+using RetroTrafficRacer.Models;
 using RetroTrafficRacer.ViewModels;
 using RetroTrafficRacer.Views;
 
@@ -21,6 +22,8 @@ public class MainViewModel : BaseViewModel
 
     private void ShowGame()
     {
+        Application.Current.MainWindow.WindowStyle = WindowStyle.None;
+        Application.Current.MainWindow.WindowState = WindowState.Maximized;
         var gameViewModel = new GameViewModel();
         gameViewModel.ShowMenuRequested += ShowMenu;
         gameViewModel.RestartRequested += ShowGame;

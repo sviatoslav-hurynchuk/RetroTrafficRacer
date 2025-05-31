@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
 using RetroTrafficRacer.Data;
 using RetroTrafficRacer.Models;
+using static System.Formats.Asn1.AsnWriter;
 
 namespace RetroTrafficRacer.ViewModels
 {
@@ -39,7 +40,16 @@ namespace RetroTrafficRacer.ViewModels
                 .Take(20) // беремо топ 10
                 .ToList();
 
-            TopScores = new ObservableCollection<ScoreEntry>(top);
+            TopScores = new ObservableCollection<ScoreEntry>(
+     top.Select((score, index) => new ScoreEntry
+     {
+         Rank = index + 1,
+         PlayerProfile = score.PlayerProfile,
+         Score = score.Score,
+         Difficulty = score.Difficulty,
+         DateAchieved = score.DateAchieved
+     })
+ );
             OnPropertyChanged(nameof(TopScores));
         }
 

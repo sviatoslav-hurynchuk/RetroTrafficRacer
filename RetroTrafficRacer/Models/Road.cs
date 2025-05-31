@@ -16,18 +16,7 @@ namespace RetroTrafficRacer.Models
 
         public Road()
         {
-            switch (GameSettings.Instance.CurrentDifficulty)
-            {
-                case Difficulty.Easy:
-                   Speed = 4;
-                    break;
-                case Difficulty.Medium:
-                    Speed = 6;
-                    break;
-                case Difficulty.Hard:
-                    Speed = 8;
-                    break;
-            }
+           
         }
         
         public double Road1Y
@@ -70,14 +59,15 @@ namespace RetroTrafficRacer.Models
             }
         }
 
-        public void Update()
+        public void Update(double playerSpeed)
         {
-            Road1Y += Speed;
-            Road2Y += Speed;
+            Road1Y += playerSpeed;
+            Road2Y += playerSpeed;
 
             if (Road1Y >= 600) Road1Y = -600;
             if (Road2Y >= 600) Road2Y = -600;
         }
+
 
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string propertyName)

@@ -10,25 +10,16 @@ namespace RetroTrafficRacer.Models
 {
     public class TrafficCar : Car
     {
-        public readonly List<string> _trafficTextures = new List<string>
-        {
-            "../Assets/Chrysler.png",
-            "../Assets/ChryslerConvertible.png",
-                        "../Assets/Lincoln.png",
-                        "../Assets/BrownCruiser.png",
-                        "../Assets/YellowCruiser.png"
-
-        };
+      
 
         private static readonly Random _random = new Random();
 
-        public TrafficCar()
+        public TrafficCar(){ }
+        public void UpdatePosition(double playerSpeed)
         {
-            int index = _random.Next(_trafficTextures.Count);
-            ImageSource = _trafficTextures[index];
+            PositionY -= (Speed - playerSpeed);
         }
-        public void MoveDown() => PositionY += Speed;
-       
+
     }
 
 }

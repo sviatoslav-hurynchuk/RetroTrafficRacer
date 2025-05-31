@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Windows; // Rect — в базу не зберігаємо
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Windows.Media.Animation;
 
 namespace RetroTrafficRacer.Models
 {
@@ -104,7 +105,34 @@ namespace RetroTrafficRacer.Models
                 }
             }
         }
-
+        private double speedInKm;
+        [NotMapped]
+        public double SpeedInKm 
+        {
+            get => speedInKm;
+            set
+            {
+                if (speedInKm != value)
+                {
+                    speedInKm = value;
+                    OnPropertyChanged(nameof(SpeedInKm));
+                }
+            }
+        }
+        private double turnSpeed;
+        [NotMapped]
+        public double TurnSpeed
+        {
+            get => turnSpeed;
+            set
+            {
+                if (turnSpeed != value)
+                {
+                    turnSpeed = value;
+                    OnPropertyChanged(nameof(TurnSpeed));
+                }
+            }
+        }
         // Властивості позиції зазвичай НЕ зберігають у базі,
         // але якщо потрібно — можна.
         private double positionX;
@@ -140,7 +168,7 @@ namespace RetroTrafficRacer.Models
         
         public Rect GetBounds()
         {
-            return new Rect(PositionX, PositionY, Width - 15, Height - 10);
+            return new Rect(PositionX, PositionY, Width - 15, Height - 15);
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

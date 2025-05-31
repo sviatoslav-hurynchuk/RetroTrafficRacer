@@ -11,6 +11,8 @@ namespace RetroTrafficRacer.ViewModels
     {
         public string LoggedInPlayerName => GameSession.Instance.CurrentPlayer?.PlayerName ?? "Unknown";
         public Difficulty CurrentDifficulty => GameSettings.Instance.CurrentDifficulty;
+        public enum PlayerMode { Single, TwoPlayers }
+        public PlayerMode SelectedMode { get; set; }
 
         public event Action ShowGameRequested;
         public event Action ShowSettingsRequested;
