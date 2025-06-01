@@ -93,7 +93,7 @@
                            Canvas.Left="10" Canvas.Top="10"/>
                 <ProgressBar Width="150" Height="16"
                              Value="{Binding Player.Speed}"
-                             Maximum="10"
+                             Maximum="15"
                              Canvas.Left="70" Canvas.Top="10"
                              Background="Gray" Foreground="LimeGreen"/>
                 <TextBlock Text="{Binding Player.SpeedInKm, StringFormat=' {0:F0} km/h'}"
@@ -132,7 +132,10 @@
                         <Image Source="{Binding ImageSource}"
                                Width="{Binding Width}" Height="{Binding Height}">
                             <Image.RenderTransform>
-                                <TranslateTransform X="{Binding PositionX}" Y="{Binding PositionY}"/>
+                                <TransformGroup>
+                                    <RotateTransform Angle="{Binding RotationAngle}" CenterX="37.5" CenterY="75"/>
+                                    <TranslateTransform X="{Binding PositionX}" Y="{Binding PositionY}"/>
+                                </TransformGroup>
                             </Image.RenderTransform>
                         </Image>
                     </DataTemplate>
@@ -144,7 +147,7 @@
         <Canvas x:Name="GameOverOverlay"
                 Background="#AA000000" Panel.ZIndex="10"
                 Visibility="{Binding IsGameOverVisibility}"
-                Width="450" Height="600">
+                Width="440" Height="600">
             <TextBlock Text="АВАРІЯ!"
                        FontSize="40" Foreground="White"
                        Canvas.Left="154" Canvas.Top="144"/>
@@ -179,7 +182,7 @@
                 Panel.ZIndex="100"
                 Background="#88000000"
                 Visibility="{Binding PauseOverlayVisibility}"
-                Width="450" Height="600">
+                Width="440" Height="600">
             <TextBlock Text="Гра на паузі"
                        FontSize="36"
                        Foreground="White"

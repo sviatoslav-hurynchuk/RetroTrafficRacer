@@ -13,6 +13,7 @@ namespace RetroTrafficRacer.Models
       
 
         private static readonly Random _random = new Random();
+        public double RotationAngle { get; set; } = 0; 
 
         public TrafficCar(){ }
         public void UpdatePosition(double playerSpeed)

@@ -31,14 +31,20 @@ namespace RetroTrafficRacer.ViewModels
         private const double RoadLeftBoundary = 0;
         private const double RoadRightBoundary = 450;
 
-        private readonly bool[] lanesOccupied = new bool[3];
-        private readonly List<double> _lanePositions = new() { 53, 200, 327 };
+        private readonly List<double> _lanePositions = new() { 53, 190, 327 };
 
         public Road Road { get; } = new() { Speed = 2 };
         public PlayerCar Player { get; set; }
+       
+
         private double _elapsedGameTime = 0;
         private int _frameCount = 0;
         private double _totalFrameTime = 0;
+
+        private double _lastPlayerX;
+        private DateTime _lastMovementTime;
+        private readonly TimeSpan _idleThreshold = TimeSpan.FromSeconds(4); // скільки секунд без руху — вважаємо завис
+        private readonly double _movementTolerance = 0; // допустимий дрібний рух (наприклад, вібрація)
 
         public GameViewModel()
         {
@@ -86,7 +92,10 @@ namespace RetroTrafficRacer.ViewModels
                 PositionY = 400,
                 Width = 62,
                 Height = 124,
-                TurnSpeed = 1,
+                Speed = 3, // Використовуємо MaxSpeed як Speed
+                MaxSpeed = selectedCar?.MaxSpeed ?? 3, // Використовуємо MaxSpeed як Speed
+                TurnSpeed = selectedCar?.TurnSpeed ?? 1, // Використовуємо TurnAbility як TurnSpeed
+                HasSecondLife = selectedCar?.HasSecondLife ?? false,
                 ImageSource = selectedCar?.ImageSource ?? "../Assets/Countach.png"
             };
         }
@@ -254,7 +263,45 @@ namespace RetroTrafficRacer.ViewModels
             UpdateTraffic();
             Road.Update(Player.Speed);
             CheckCollisions();
+            CheckPlayerIdle();
             UpdateFps(frameTime);
+            HandleInvincibility(frameTime);
+        }
+        private void CheckPlayerIdle()
+        {
+            if (Math.Abs(Player.PositionX - _lastPlayerX) > _movementTolerance)
+            {
+                // Гравець рухається
+                Debug.WriteLine($"Player moved: ΔY = {Math.Abs(Player.PositionX - _lastPlayerX)}");
+
+                _lastMovementTime = DateTime.Now;
+                _lastPlayerX = Player.PositionX;
+            }
+            else
+            {
+                // Якщо пройшло достатньо часу без руху — спавнити "карателя"
+                if (DateTime.Now - _lastMovementTime > _idleThreshold)
+                {
+                    SpawnPunisherCar(Player.PositionX, -150);
+                    _lastMovementTime = DateTime.Now.AddSeconds(5); // Щоб не спавнився постійно
+                }
+            }
+        }
+        private void SpawnPunisherCar(double x, double y)
+        {
+            var punisher = new TrafficCar
+            {
+                PositionX = x,
+                PositionY = y - 600, // спавн вище, щоб їхав зверху
+                Speed = -1, // досить швидко
+                Width = 75,
+                Height = 150,
+                ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)], // або окрема текстура-каратель
+                RotationAngle = 180 // Головне!
+
+            };
+
+            Traffic.Add(punisher);
         }
 
         #endregion
@@ -269,13 +316,14 @@ namespace RetroTrafficRacer.ViewModels
         {
             InitializePoolSize();
             Traffic.Clear();
+            int spacing = 200; // Відстань між машинами по Y
             for (int i = 0; i < PoolSize; i++)
             {
                 var car = new TrafficCar
                 {
-                    PositionX = 53,
-                    PositionY = -150,
-                    Speed = 1,
+                    PositionX = _lanePositions[_random.Next(_lanePositions.Count)],
+                    PositionY = -150 - i * spacing, // рівномірне розташування по Y
+                    Speed = _random.Next(1, 4),
                     Width = 75,
                     Height = 150,
                     ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)]
@@ -431,9 +479,25 @@ namespace RetroTrafficRacer.ViewModels
                 OnCollision();
             }
         }
+        private bool _usedSecondLife = false;
+        private double _invincibilityTime = 0;
+        private const double InvincibilityDuration = 3.0;
+        private double _blinkTimer = 0;
+        private const double BlinkInterval = 0.2;
+        private bool _isVisible = true;
+        private string _originalImageSource; // Зберігає оригінальну текстуру
 
         private void OnCollision()
         {
+            if (Player.IsInvincible)
+                return;
+
+            if (Player.HasSecondLife && !_usedSecondLife)
+            {
+                ActivateSecondLife();
+                return;
+            }
+
             CalculateReward();
 
             int finalReward = EarnedMoney;
@@ -442,7 +506,6 @@ namespace RetroTrafficRacer.ViewModels
             var currentPlayer = GameSession.Instance.CurrentPlayer;
             if (currentPlayer == null) return;
 
-            // Отримати попередній рекорд на цій складності
             var bestScore = _db.ScoreEntries
                 .Where(s => s.PlayerProfileId == currentPlayer.PlayerProfileId && s.Difficulty == CurrentDifficulty)
                 .OrderByDescending(s => s.Score)
@@ -461,18 +524,52 @@ namespace RetroTrafficRacer.ViewModels
                 GameOverMessage = $"Зароблені гроші: {EarnedMoney}";
             }
 
-            // Оновити гроші в профілі
             currentPlayer.Money += finalReward;
             CurrentMoney = currentPlayer.Money;
 
             SavePlayerProfile();
-
             SaveScore(OvertakeCount, CurrentDifficulty);
             EarnedMoney = finalReward;
 
             IsGameOver = true;
             CompositionTarget.Rendering -= GameLoop;
         }
+
+        private void ActivateSecondLife()
+        {
+            _usedSecondLife = true;
+            Player.IsInvincible = true;
+            _invincibilityTime = InvincibilityDuration;
+            _blinkTimer = 0;
+            _isVisible = true;
+
+            _originalImageSource = Player.ImageSource;
+
+            // Відкотити трохи назад
+            Player.PositionY -= 20;
+        }
+        private void HandleInvincibility(double deltaTime)
+        {
+            if (!Player.IsInvincible)
+                return;
+
+            _invincibilityTime -= deltaTime;
+            _blinkTimer += deltaTime;
+
+            if (_blinkTimer >= BlinkInterval)
+            {
+                _isVisible = !_isVisible;
+                Player.ImageSource = _isVisible ? _originalImageSource : null;
+                _blinkTimer = 0;
+            }
+
+            if (_invincibilityTime <= 0)
+            {
+                Player.IsInvincible = false;
+                Player.ImageSource = _originalImageSource;
+            }
+        }
+
 
         private void SavePlayerProfile()
         {
@@ -491,25 +588,6 @@ namespace RetroTrafficRacer.ViewModels
         #endregion
 
         #region Difficulty, Score, Utils
-
-        private void ApplyDifficultySettings(TrafficCar car)
-        {
-            switch (CurrentDifficulty)
-            {
-                case Difficulty.Easy:
-                    car.Speed = _random.Next(5, 6);
-                  //  Road.Speed = 4;
-                    break;
-                case Difficulty.Medium:
-                    car.Speed = _random.Next(3, 5);
-                    //Road.Speed = 6;
-                    break;
-                case Difficulty.Hard:
-                    car.Speed = _random.Next(2, 4);
-                   // Road.Speed = 8;
-                    break;
-            }
-        }
 
         private void SaveScore(double score, Difficulty difficulty)
         {
@@ -541,24 +619,6 @@ namespace RetroTrafficRacer.ViewModels
                 _totalFrameTime = 0;
             }
         }
-
-        private int GetXPositionFromLane(int lane) =>
-            lane switch
-            {
-                0 => 53,
-                1 => 190,
-                2 => 327,
-                _ => 53
-            };
-
-        private int GetLaneFromX(double posX)
-        {
-            if (Math.Abs(posX - 53) < 20) return 0;
-            if (Math.Abs(posX - 190) < 20) return 1;
-            if (Math.Abs(posX - 327) < 20) return 2;
-            return -1;
-        }
-
         #endregion
     }
 }

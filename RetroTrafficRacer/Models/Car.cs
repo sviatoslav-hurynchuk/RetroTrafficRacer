@@ -1,6 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Windows; // Rect — в базу не зберігаємо
+using System.Windows;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Windows.Media.Animation;
@@ -9,14 +9,19 @@ namespace RetroTrafficRacer.Models
 {
     public class Car : INotifyPropertyChanged
     {
-        // Первинний ключ
-
         public int Id { get; set; }
+
         public string Name { get; set; } = string.Empty;
         public string CarType { get; set; } = string.Empty;
         public string CarInfo { get; set; } = string.Empty;
         public int Price { get; set; }
-        private bool _isOwned { get; set; }
+
+        // 🎯 Фішки авто (зберігаються в базу)
+        public double MaxSpeed { get; set; }
+        public double TurnSpeed { get; set; }
+        public bool HasSecondLife { get; set; } = false;
+
+        private bool _isOwned;
         [NotMapped]
         public bool IsOwned
         {
@@ -30,7 +35,6 @@ namespace RetroTrafficRacer.Models
                 }
             }
         }
-       
 
         private bool _isSelected;
         [NotMapped]
@@ -46,6 +50,7 @@ namespace RetroTrafficRacer.Models
                 }
             }
         }
+
         private string imageSource = string.Empty;
         public string ImageSource
         {
@@ -60,7 +65,6 @@ namespace RetroTrafficRacer.Models
             }
         }
 
-        // Основні властивості машини
         private double width;
         [NotMapped]
         public double Width
@@ -92,7 +96,7 @@ namespace RetroTrafficRacer.Models
         }
 
         private double speed;
-        [NotMapped] 
+        [NotMapped]
         public double Speed
         {
             get => speed;
@@ -105,9 +109,10 @@ namespace RetroTrafficRacer.Models
                 }
             }
         }
+
         private double speedInKm;
         [NotMapped]
-        public double SpeedInKm 
+        public double SpeedInKm
         {
             get => speedInKm;
             set
@@ -119,22 +124,9 @@ namespace RetroTrafficRacer.Models
                 }
             }
         }
-        private double turnSpeed;
-        [NotMapped]
-        public double TurnSpeed
-        {
-            get => turnSpeed;
-            set
-            {
-                if (turnSpeed != value)
-                {
-                    turnSpeed = value;
-                    OnPropertyChanged(nameof(TurnSpeed));
-                }
-            }
-        }
-        // Властивості позиції зазвичай НЕ зберігають у базі,
-        // але якщо потрібно — можна.
+
+       
+
         private double positionX;
         [NotMapped]
         public double PositionX
@@ -165,7 +157,6 @@ namespace RetroTrafficRacer.Models
             }
         }
 
-        
         public Rect GetBounds()
         {
             return new Rect(PositionX, PositionY, Width - 15, Height - 15);

@@ -41,34 +41,43 @@ public class GameDbContext : DbContext
             .HasOne(s => s.PlayerProfile)
             .WithMany(p => p.ScoreEntries)
             .HasForeignKey(s => s.PlayerProfileId);
-        modelBuilder.Entity<Car>().HasData(
-    new Car
-    {
-        Id = 1,
-        Name = "Lamborghini Countach",
-        Price = 0,
-        ImageSource = "pack://application:,,,/Assets/Countach.png",
-        CarInfo = "Balanced starter car",
-        CarType = "Sport"
-    },
-    new Car
-    {
-        Id = 2,
-        Name = "Porsche 911",
-        Price = 1000,
-        ImageSource = "pack://application:,,,/Assets/Porsche.png",
-        CarInfo = "Fast and sturdy",
-        CarType = "Sport"
-    },
-    new Car
-    {
-        Id = 3,
-        Name = "Ford GT",
-        Price = 2500,
-        ImageSource = "pack://application:,,,/Assets/Ford.png",
-        CarInfo = "Very fast but fragile",
-        CarType = "Sport"
-    }
+            modelBuilder.Entity<Car>().HasData(
+         new Car
+         {
+             Id = 1,
+             Name = "Lamborghini Countach",
+             Price = 0,
+             ImageSource = "pack://application:,,,/Assets/Countach.png",
+             CarInfo = "Balanced starter car",
+             CarType = "Sport",
+             MaxSpeed = 8.0,
+             TurnSpeed = 1.0,
+             HasSecondLife = false
+         },
+         new Car
+         {
+             Id = 2,
+             Name = "Porsche 911",
+             Price = 1000,
+             ImageSource = "pack://application:,,,/Assets/Porsche.png",
+             CarInfo = "Fast and sturdy",
+             CarType = "Sport",
+             MaxSpeed = 10.0,
+             TurnSpeed = 1.1,
+             HasSecondLife = false
+         },
+         new Car
+         {
+             Id = 3,
+             Name = "Ford GT",
+             Price = 2500,
+             ImageSource = "pack://application:,,,/Assets/Ford.png",
+             CarInfo = "Very fast but fragile",
+             CarType = "Sport",
+             MaxSpeed = 12.0,
+             TurnSpeed = 0.9,
+             HasSecondLife = true
+         }
 );
 
     } } }

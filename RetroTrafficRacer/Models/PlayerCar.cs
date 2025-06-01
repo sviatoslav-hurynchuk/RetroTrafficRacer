@@ -10,9 +10,15 @@ namespace RetroTrafficRacer.Models
 {
     public class PlayerCar : Car
     {
+        public bool IsInvincible { get; set; } = false;
 
-        public double MaxSpeed { get; set; } = 9;
+        // для блимання
+        public bool IsVisible { get; set; } = true;
 
+        public void ToggleVisibility()
+        {
+            IsVisible = !IsVisible;
+        }
         public void Accelerate(double amount)
         {
             Speed = Math.Min(Speed + amount, MaxSpeed);
