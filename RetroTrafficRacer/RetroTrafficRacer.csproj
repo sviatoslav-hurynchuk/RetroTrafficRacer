@@ -10,13 +10,17 @@
 
   <ItemGroup>
     <None Remove="Assets\2.png" />
+    <None Remove="Assets\Boxster.png" />
     <None Remove="Assets\BrownCruiser.png" />
+    <None Remove="Assets\Bugatti.png" />
     <None Remove="Assets\Chrysler.png" />
     <None Remove="Assets\ChryslerConvertible.png" />
     <None Remove="Assets\Countach.png" />
     <None Remove="Assets\Ford.png" />
     <None Remove="Assets\Lincoln.png" />
+    <None Remove="Assets\McLaren.png" />
     <None Remove="Assets\Porsche.png" />
+    <None Remove="Assets\RedCruiser.png" />
     <None Remove="Assets\Road.png" />
     <None Remove="Assets\YellowCruiser.png" />
   </ItemGroup>
@@ -32,7 +36,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\Boxster.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\BrownCruiser.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Bugatti.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Chrysler.png">
@@ -50,7 +60,13 @@
     <Resource Include="Assets\Lincoln.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Assets\McLaren.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Porsche.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\RedCruiser.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Road.png">

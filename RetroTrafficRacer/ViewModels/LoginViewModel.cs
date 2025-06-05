@@ -19,8 +19,23 @@ namespace RetroTrafficRacer.ViewModels
             get => _playerName;
             set => SetProperty(ref _playerName, value);
         }
+        private string _secondPlayerName;
+        public string SecondPlayerName
+        {
+            get => _secondPlayerName;
+            set => SetProperty(ref _secondPlayerName, value);
+        }
+
+        private bool _isSecondPlayerEnabled;
+        public bool IsSecondPlayerEnabled
+        {
+            get => _isSecondPlayerEnabled;
+            set => SetProperty(ref _isSecondPlayerEnabled, value);
+        }
 
         public ICommand LoginCommand { get; }
+        public ICommand LoginSecondPlayerCommand { get; }
+
         public ICommand QuitCommand { get; }
 
         public event Action<PlayerProfile>? LoginSuccessful;
@@ -80,9 +95,61 @@ namespace RetroTrafficRacer.ViewModels
 
             // Зберігаємо поточного гравця у сесії гри
             GameSession.Instance.CurrentPlayer = player;
+            LoginSecondPlayerInternal();
 
             LoginSuccessful?.Invoke(player);
         }
+        private void LoginSecondPlayerInternal()
+        {
+            LoginSecondPlayer(SecondPlayerName);
+        }
+
+        public void LoginSecondPlayer(string secondPlayerName)
+        {
+            if (string.IsNullOrWhiteSpace(secondPlayerName))
+            {
+                secondPlayerName = "Guest";
+            }
+
+            var player2 = _db.PlayerProfiles
+                .Include(p => p.OwnedCars)
+                .Include(p => p.SelectedCar)
+                .FirstOrDefault(p => p.PlayerName == secondPlayerName);
+
+            if (player2 == null)
+            {
+                var firstCar = _db.Cars.FirstOrDefault();
+
+                if (firstCar == null)
+                {
+                    MessageBox.Show("Помилка: В базі даних немає жодної машини.", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                player2 = new PlayerProfile
+                {
+                    PlayerName = secondPlayerName,
+                    Money = 0,
+                    SelectedCarId = firstCar.Id,
+                    OwnedCars = new List<OwnedCar>
+            {
+                new OwnedCar { CarId = firstCar.Id }
+            }
+                };
+
+                _db.PlayerProfiles.Add(player2);
+                _db.SaveChanges();
+
+                player2 = _db.PlayerProfiles
+                    .Include(p => p.OwnedCars)
+                    .Include(p => p.SelectedCar)
+                    .FirstOrDefault(p => p.PlayerName == secondPlayerName)!;
+            }
+
+            // Зберігаємо другого гравця у сесії гри
+            GameSession.Instance.CurrentPlayer2 = player2;
+        }
+
 
         private void Quit()
         {

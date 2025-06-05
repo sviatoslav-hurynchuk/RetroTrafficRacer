@@ -6,8 +6,9 @@ namespace RetroTrafficRacer.Models
     public class ScoreEntry
     {
         [Key]
-        public int Id { get; set; }  // Унікальний ідентифікатор запису
-        public int Rank { get; set; } // ← Це буде порядковий номер
+        public int Id { get; set; }
+
+        public int Rank { get; set; }
 
         public int PlayerProfileId { get; set; }
 
@@ -15,11 +16,16 @@ namespace RetroTrafficRacer.Models
         public virtual PlayerProfile PlayerProfile { get; set; }
 
         [Required]
-        public double Score { get; set; }  // Результат / Бал
+        public double Score { get; set; }
 
         [Required]
-        public Difficulty Difficulty { get; set; }  // Складність, на якій грав гравець
+        public Difficulty Difficulty { get; set; }
 
-        public DateTime DateAchieved { get; set; } = DateTime.Now;  // Дата досягнення результату
+        [Required]
+        public TimeSpan SurvivalTime { get; set; } // Скільки часу гравець протримався
+
+        public int CarId { get; set; } // ID авто, яким гравець грав
+
+        public DateTime DateAchieved { get; set; } = DateTime.Now;
     }
 }

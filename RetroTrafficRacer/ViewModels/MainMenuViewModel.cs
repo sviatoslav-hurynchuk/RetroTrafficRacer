@@ -9,10 +9,43 @@ namespace RetroTrafficRacer.ViewModels
 {
     public class MainMenuViewModel : BaseViewModel
     {
+        public enum GameMode
+        {
+            SinglePlayer,
+            TwoPlayers
+        }
+        private GameMode _selectedGameMode = GameMode.SinglePlayer;
+        public GameMode SelectedGameMode
+        {
+            get => _selectedGameMode;
+            set
+            {
+                _selectedGameMode = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsSinglePlayerSelected));
+                OnPropertyChanged(nameof(IsTwoPlayersSelected));
+            }
+        }
+        public bool IsSinglePlayerSelected => SelectedGameMode == GameMode.SinglePlayer;
+        public bool IsTwoPlayersSelected => SelectedGameMode == GameMode.TwoPlayers;
+        
         public string LoggedInPlayerName => GameSession.Instance.CurrentPlayer?.PlayerName ?? "Unknown";
         public Difficulty CurrentDifficulty => GameSettings.Instance.CurrentDifficulty;
         public enum PlayerMode { Single, TwoPlayers }
         public PlayerMode SelectedMode { get; set; }
+        public event Action<GameMode> GameModeChanged;
+
+        public ICommand SetSinglePlayerCommand => new RelayCommand(() =>
+        {
+            SelectedGameMode = GameMode.SinglePlayer;
+            GameModeChanged?.Invoke(SelectedGameMode);
+        });
+
+        public ICommand SetTwoPlayersCommand => new RelayCommand(() =>
+        {
+            SelectedGameMode = GameMode.TwoPlayers;
+            GameModeChanged?.Invoke(SelectedGameMode);
+        });
 
         public event Action ShowGameRequested;
         public event Action ShowSettingsRequested;
@@ -80,7 +113,7 @@ namespace RetroTrafficRacer.ViewModels
         private void LogOut()
         {
             GameSession.Instance.CurrentPlayer = null;
-
+            GameSession.Instance.CurrentPlayer2 = null;
             LogOutRequested?.Invoke();
         }
 

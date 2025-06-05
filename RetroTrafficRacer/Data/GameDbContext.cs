@@ -48,8 +48,8 @@ public class GameDbContext : DbContext
              Name = "Lamborghini Countach",
              Price = 0,
              ImageSource = "pack://application:,,,/Assets/Countach.png",
-             CarInfo = "Balanced starter car",
-             CarType = "Sport",
+             CarInfo = "Top speed: 120 km/h, Turn speed: 1.0, one life",
+             CarType = "Sportscar",
              MaxSpeed = 8.0,
              TurnSpeed = 1.0,
              HasSecondLife = false
@@ -58,10 +58,10 @@ public class GameDbContext : DbContext
          {
              Id = 2,
              Name = "Porsche 911",
-             Price = 1000,
+             Price = 10000,
              ImageSource = "pack://application:,,,/Assets/Porsche.png",
-             CarInfo = "Fast and sturdy",
-             CarType = "Sport",
+             CarInfo = "Top speed: 150 km/h, Turn speed: 1.1, one life",
+             CarType = "Sportscar",
              MaxSpeed = 10.0,
              TurnSpeed = 1.1,
              HasSecondLife = false
@@ -70,14 +70,50 @@ public class GameDbContext : DbContext
          {
              Id = 3,
              Name = "Ford GT",
-             Price = 2500,
+             Price = 25000,
              ImageSource = "pack://application:,,,/Assets/Ford.png",
-             CarInfo = "Very fast but fragile",
-             CarType = "Sport",
+             CarInfo = "Top speed: 180 km/h, Turn speed: 0.9, two lives",
+             CarType = "Supercar",
              MaxSpeed = 12.0,
              TurnSpeed = 0.9,
              HasSecondLife = true
-         }
+         },
+            new Car
+            {
+                Id = 4,
+                Name = "Porsche 987 Boxster",
+                Price = 50000,
+                ImageSource = "pack://application:,,,/Assets/Boxster.png",
+                CarInfo = "Top speed: 165 km/h, Turn speed: 1.2, one life",
+                CarType = "Supercar",
+                MaxSpeed = 11.0,
+                TurnSpeed = 1.2,
+                HasSecondLife = false
+            },
+            new Car
+            {
+                Id = 5,
+                Name = "McLaren P1",
+                Price = 125000,
+                ImageSource = "pack://application:,,,/Assets/McLaren.png",
+                CarInfo = "Top speed: 195 km/h, Turn speed: 1.4, one life",
+                CarType = "Hypercar",
+                MaxSpeed = 13.0,
+                TurnSpeed = 1.4,
+                HasSecondLife = false
+            },
+          new Car
+          {
+              Id = 6,
+              Name = "Bugatti Chiron",
+              Price = 250000,
+              ImageSource = "pack://application:,,,/Assets/Bugatti.png",
+              CarInfo = "Top speed: 225 km/h, Turn speed: 1.3, two lives",
+              CarType = "Hypercar",
+              MaxSpeed = 15.0,
+              TurnSpeed = 1.3,
+              HasSecondLife = true
+          }
 );
 
     } } }

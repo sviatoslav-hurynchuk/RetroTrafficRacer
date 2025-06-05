@@ -6,9 +6,12 @@ xmlns:converters="clr-namespace:RetroTrafficRacer.Converters"
              StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
-            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
-            <converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converters:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+            <converters:BoolToBrushConverter x:Key="BoolToBrushConverter" />
+            <converters:DifficultyToBrushConverter x:Key="DifficultyColorConverter" />
         </ResourceDictionary>
     </Application.Resources>
+
 
 </Application>

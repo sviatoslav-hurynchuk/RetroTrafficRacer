@@ -13,6 +13,8 @@ namespace RetroTrafficRacer.Models
         private GameSession() { }
 
         public PlayerProfile? CurrentPlayer { get; set; }
+        public PlayerProfile? CurrentPlayer2 { get; set; }
+
 
         public Car? CurrentCar { get; set; } // Додай, якщо потрібно оновлювати машину глобально
     }

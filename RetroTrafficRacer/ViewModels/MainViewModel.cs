@@ -2,9 +2,17 @@
 using RetroTrafficRacer.Models;
 using RetroTrafficRacer.ViewModels;
 using RetroTrafficRacer.Views;
+using static RetroTrafficRacer.ViewModels.MainMenuViewModel;
 
 public class MainViewModel : BaseViewModel
 {
+    
+    private GameMode _selectedGameMode = GameMode.SinglePlayer;
+    public void SetGameMode(GameMode mode)
+    {
+        _selectedGameMode = mode;
+    }
+
     private PlayerProfile _playerProfile;
 
     private object _currentView;
@@ -24,16 +32,19 @@ public class MainViewModel : BaseViewModel
     {
         Application.Current.MainWindow.WindowStyle = WindowStyle.None;
         Application.Current.MainWindow.WindowState = WindowState.Maximized;
-        var gameViewModel = new GameViewModel();
+
+        var gameViewModel = new GameViewModel(_selectedGameMode);
         gameViewModel.ShowMenuRequested += ShowMenu;
         gameViewModel.RestartRequested += ShowGame;
 
         CurrentView = new GameView { DataContext = gameViewModel };
     }
 
+
     private void ShowMenu()
     {
         var menuViewModel = new MainMenuViewModel();
+        menuViewModel.GameModeChanged += SetGameMode;
         menuViewModel.ShowGameRequested += ShowGame;
         menuViewModel.ShowSettingsRequested += ShowSettings;
         menuViewModel.ShowGarageRequested += ShowGarage;
@@ -56,7 +67,6 @@ public class MainViewModel : BaseViewModel
             _playerProfile = profile;
             ShowMenu();
         };
-
         CurrentView = new LoginView { DataContext = loginViewModel };
     }
     private void ShowLeaderboard()
