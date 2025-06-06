@@ -30,7 +30,6 @@ public class MainViewModel : BaseViewModel
 
     private void ShowGame()
     {
-        Application.Current.MainWindow.WindowStyle = WindowStyle.None;
         Application.Current.MainWindow.WindowState = WindowState.Maximized;
 
         var gameViewModel = new GameViewModel(_selectedGameMode);

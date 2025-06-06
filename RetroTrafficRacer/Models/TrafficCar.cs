@@ -3,11 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace RetroTrafficRacer.Models
 {
-    public class TrafficCar : Car, INotifyPropertyChanged
+    public class TrafficCar : Car
     {
         private double _rotationAngle = 0;
-
-
 
         public double RotationAngle
         {

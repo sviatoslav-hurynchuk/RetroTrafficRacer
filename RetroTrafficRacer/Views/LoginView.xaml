@@ -123,7 +123,7 @@
             </StackPanel>
 
             <!-- Кнопка Quit -->
-            <Button Content="Quit"
+            <Button Content="⏻ ВИХІД"
                     Command="{Binding QuitCommand}"
                     Style="{StaticResource PixelButtonStyle}"
                     Width="110"

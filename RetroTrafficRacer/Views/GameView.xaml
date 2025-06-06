@@ -8,15 +8,48 @@
              Loaded="Window_Loaded">
 
     <UserControl.Resources>
-        <TextEffectCollection x:Key="GlowEffect">
-            <TextEffect PositionStart="0" PositionCount="100">
-                <TextEffect.Transform>
-                    <TransformGroup>
-                        <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
-                    </TransformGroup>
-                </TextEffect.Transform>
-            </TextEffect>
-        </TextEffectCollection>
+        <Style x:Key="PixelButtonStyle" TargetType="Button">
+            <Setter Property="FontFamily" Value="Courier New"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#00FF00"/>
+            <Setter Property="Background" Value="#000000"/>
+            <Setter Property="BorderBrush" Value="#00FF00"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Margin" Value="0,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#00FF00" BlurRadius="6" ShadowDepth="0"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PixelProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Foreground" Value="#00FF00"/>
+            <!-- зелена смужка -->
+            <Setter Property="Background" Value="#000000"/>
+            <!-- чорне тло -->
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border Background="{TemplateBinding Background}" 
+                        BorderBrush="#00FF00"
+                        BorderThickness="2"
+                        CornerRadius="0">
+                            <Grid x:Name="PART_Track">
+                                <Rectangle x:Name="PART_Indicator"
+                                   Fill="{TemplateBinding Foreground}"
+                                   HorizontalAlignment="Left"
+                                   Height="Auto"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
     </UserControl.Resources>
 
 
@@ -31,62 +64,55 @@
         <Canvas Grid.Column="0" Background="#9a9a9a">
 
             <!-- Верхній HUD -->
-            <DockPanel Canvas.Top="-160"  Height="160" Background="#222222" Panel.ZIndex="5">
+            <DockPanel Canvas.Top="-160"  Height="160" Background="Black" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
-                    <TextBlock Text="RETRO TRAFFIC RACER"
-                           FontSize="20" FontWeight="Bold"
-                           Foreground="Orange"
-                           Canvas.Left="115" Canvas.Top="10"/>
-                    <TextBlock Text="💰" Foreground="White" FontSize="18" Canvas.Top="10" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <TextBlock Text="RETRO TRAFFIC RACER" 
+                       FontFamily="Courier New"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                       HorizontalAlignment="Left" Canvas.Left="96" Canvas.Top="15"/>
+                    <TextBlock Text="💰" Foreground="White" FontSize="18" Canvas.Top="43" HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     <TextBlock Text="{Binding PlayerMoney}"
-                           FontSize="18" FontWeight="Bold"
-                           Foreground="LightGreen"
-                           Canvas.Left="30" Canvas.Top="10" HorizontalAlignment="Left" VerticalAlignment="Center"  RenderTransformOrigin="0.545,0.493"/>
+                           FontSize="14" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="Gold"
+                           Canvas.Left="25" Canvas.Top="52" HorizontalAlignment="Left" VerticalAlignment="Center"  RenderTransformOrigin="0.545,0.493"/>
                     <TextBlock Text="{Binding PlayerName, StringFormat='Гравець 1: {0:F0}'}"
-                           FontSize="18" Foreground="White"
+                           FontSize="18" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
                            Canvas.Right="10" Canvas.Top="70" Canvas.Left="8" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                     <!-- Score -->
-                    <TextBlock Text="{Binding OvertakeCount, StringFormat='Score: {0:F0}'}"
-                       Foreground="White" FontSize="20"
+                    <TextBlock Text="{Binding OvertakeCount, StringFormat='Score:{0:F0}'}"
+                     FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF" FontSize="16"
                        Canvas.Left="340" Canvas.Top="70"/>
 
                     <!-- Difficulty -->
-                    <TextBlock Text="{Binding CurrentDifficulty, StringFormat='Difficulty: {0}'}"
-                       FontSize="18" FontWeight="Bold"
-                       Canvas.Right="260" Canvas.Top="37"
+                    <TextBlock Text="{Binding CurrentDifficulty, StringFormat='СКЛАДНІСТЬ: {0}'}"
+                       FontFamily="Courier New"
+                       FontSize="16"
+                                Canvas.Right="260" Canvas.Top="45"
+                               HorizontalAlignment="Left" Canvas.Left="178" VerticalAlignment="Top"
                        Foreground="{Binding CurrentDifficulty, Converter={StaticResource DifficultyColorConverter}}"
-                       TextEffects="{StaticResource GlowEffect}" HorizontalAlignment="Left" Canvas.Left="178" VerticalAlignment="Top"/>
+                       Margin="0,5"/>
 
                     <TextBlock Text="{Binding AverageFps, StringFormat='FPS: {0:F1}'}"
-                       Foreground="LightGreen" FontSize="20"
+                       FontSize="20" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#00FF00"
                        Canvas.Left="210" Canvas.Top="70"/>
 
                     <!-- Кнопка Головне меню -->
-                    <Button Content="Main Menu"
+                    <Button Content="В МЕНЮ"
+                            Style="{StaticResource PixelButtonStyle}"
                     Width="100" Height="40" FontSize="16"
-                    Background="#FF2E8B57" Foreground="White"
-                    BorderThickness="0" Cursor="Hand" Canvas.Left="340" Padding="5"
+                    Foreground="White"
+                     Cursor="Hand" Canvas.Left="340" Padding="5"
                     Command="{Binding ShowMenuCommand}" HorizontalAlignment="Center" VerticalAlignment="Top">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                <Setter Property="RenderTransform">
-                                    <Setter.Value>
-                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                    </Setter.Value>
-                                </Setter>
-                                <Style.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#FF3CB371"/>
-                                        <Setter Property="RenderTransform">
-                                            <Setter.Value>
-                                                <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
+                       
                     </Button>
                 </Canvas>
             </DockPanel>
@@ -94,13 +120,16 @@
             <!-- Нижній HUD -->
             <DockPanel Canvas.Bottom="-160" Height="160" Background="#222222" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
-                    <TextBlock Text="Speed:" FontSize="16" Foreground="White"
+                    <TextBlock Text="Speed:" FontSize="16" 
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
                            Canvas.Left="10" Canvas.Top="10"/>
                     <ProgressBar Width="150" Height="16"
-                             Value="{Binding Player.Speed}"
-                             Maximum="15"
-                             Canvas.Left="70" Canvas.Top="10"
-                             Background="Gray" Foreground="LimeGreen"/>
+             Value="{Binding Player.Speed}"
+             Maximum="15"
+             Canvas.Left="70" Canvas.Top="10"
+             Style="{StaticResource PixelProgressBarStyle}"/>
+
                     <TextBlock Text="{Binding Player.SpeedInKm, StringFormat=' {0:F0} km/h'}"
                            FontSize="14" Foreground="White"
                            Canvas.Left="230" Canvas.Top="10"/>
@@ -154,29 +183,40 @@
                 Visibility="{Binding IsGameOverVisibility}"
                 Width="440" Height="600">
                 <TextBlock Text="АВАРІЯ!"
-                       FontSize="40" Foreground="White"
-                       Canvas.Left="154" Canvas.Top="144"/>
+                        FontFamily="Courier New"
+                       FontSize="40"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                       HorizontalAlignment="Center" Canvas.Left="154" Canvas.Top="144"/>
                 <TextBlock Text="{Binding GameOverMessage}"
-                       FontSize="20" FontWeight="Bold" Foreground="Gold"
+                         FontSize="20" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="Gold"
                        Canvas.Left="30" Canvas.Top="375"/>
                 <TextBlock Text="Поточний баланс:"
-                       FontSize="24" Foreground="White"
+                        FontSize="24" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
                        Canvas.Left="30" Canvas.Top="430"/>
                 <TextBlock Text="{Binding CurrentMoney}"
-                       FontSize="28" FontWeight="Bold"
-                       Foreground="LightGreen"
-                       Canvas.Left="235" Canvas.Top="425"/>
-                <Button Content="Спробувати знову"
+                       FontSize="28" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                       Canvas.Left="265" Canvas.Top="425"/>
+                <Button Content="СПРОБУВАТИ ЗНОВУ" 
+                   Visibility="{Binding IsBothGameOverVisibility}"
+
                     Width="220" Height="60" FontSize="18"
-                    FontWeight="SemiBold" Background="#FF1E90FF"
-                    Foreground="White" BorderThickness="0"
+                    Style="{StaticResource PixelButtonStyle}"
                     Cursor="Hand" Padding="10"
                     Canvas.Left="115" Canvas.Top="215"
                     Command="{Binding RestartViewCommand}"/>
-                <Button Content="Головне меню"
-                    Width="142" Height="44" FontSize="18"
-                    FontWeight="SemiBold" Background="#224378"
-                    Foreground="White" BorderThickness="0"
+                <Button Content="ГОЛОВНЕ МЕНЮ"
+                                                                Visibility="{Binding IsBothGameOverVisibility}"
+
+                    Width="142" Height="44" FontSize="16"
+                                                                 Style="{StaticResource PixelButtonStyle}"
+
                     Cursor="Hand" Padding="10"
                     Canvas.Left="154" Canvas.Top="300"
                     Command="{Binding ShowMenuCommand}"/>
@@ -189,11 +229,16 @@
                 Visibility="{Binding PauseOverlayVisibility}"
                 Width="440" Height="600">
                 <TextBlock Text="Гра на паузі"
+                       FontFamily="Courier New"
                        FontSize="36"
-                       Foreground="White"
-                       Canvas.Left="115" Canvas.Top="215"/>
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                       HorizontalAlignment="Center"
+                       Canvas.Left="95" Canvas.Top="215"/>
                 <Button Content="Продовжити"
                     Command="{Binding TogglePauseCommand}"
+                         FontSize="18"
+                                                                 Style="{StaticResource PixelButtonStyle}"
                     Canvas.Left="154" Canvas.Top="300"
                     Width="150" Height="40"/>
             </Canvas>
@@ -202,62 +247,55 @@
         <!-- Player 2 Area -->
         <Canvas Grid.Column="1" Background="#9a9a9a" Visibility="{Binding IsTwoPlayersMode, Converter={StaticResource BoolToVisibilityConverter}}">
             <!-- Верхній HUD -->
-            <DockPanel Canvas.Top="-160"  Height="160" Background="#222222" Panel.ZIndex="5">
+            <DockPanel Canvas.Top="-160"  Height="160" Background="Black" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
-                    <TextBlock Text="RETRO TRAFFIC RACER"
-                           FontSize="20" FontWeight="Bold"
-                           Foreground="Orange"
-                           Canvas.Left="115" Canvas.Top="10"/>
-                    <TextBlock Text="💰" Foreground="White" FontSize="18" Canvas.Top="10" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    <TextBlock Text="RETRO TRAFFIC RACER" 
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                                FontFamily="Courier New"
+                       HorizontalAlignment="Left" Canvas.Left="96" Canvas.Top="15"/>
+                    <TextBlock Text="💰" Foreground="White" FontSize="18" Canvas.Top="43" HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     <TextBlock Text="{Binding PlayerMoney2}"
-                           FontSize="18" FontWeight="Bold"
-                           Foreground="LightGreen"
-                           Canvas.Left="30" Canvas.Top="10" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                           FontSize="14" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="Gold"
+                           Canvas.Left="25" Canvas.Top="52" HorizontalAlignment="Left" VerticalAlignment="Center"  RenderTransformOrigin="0.545,0.493"/>
                     <TextBlock Text="{Binding PlayerName2, StringFormat='Гравець 2: {0:F0}'}"
-                           FontSize="18" Foreground="White"
+                           FontSize="18" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
                            Canvas.Right="10" Canvas.Top="70" Canvas.Left="8" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                     <!-- Score -->
-                    <TextBlock Text="{Binding OvertakeCount2, StringFormat='Score: {0:F0}'}"
-                       Foreground="White" FontSize="20"
+                    <TextBlock Text="{Binding OvertakeCount2, StringFormat='Score:{0:F0}'}"
+                      FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF" FontSize="16"
                        Canvas.Left="340" Canvas.Top="70"/>
 
                     <!-- Difficulty -->
-                    <TextBlock Text="{Binding CurrentDifficulty, StringFormat='Difficulty: {0}'}"
-                       FontSize="18" FontWeight="Bold"
-                       Canvas.Right="260" Canvas.Top="37"
+                    <TextBlock Text="{Binding CurrentDifficulty, StringFormat='СКЛАДНІСТЬ: {0}'}"
+                       FontFamily="Courier New"
+                       FontSize="16"
+                                Canvas.Right="260" Canvas.Top="45"
+                               HorizontalAlignment="Left" Canvas.Left="178" VerticalAlignment="Top"
                        Foreground="{Binding CurrentDifficulty, Converter={StaticResource DifficultyColorConverter}}"
-                       TextEffects="{StaticResource GlowEffect}" HorizontalAlignment="Left" Canvas.Left="178" VerticalAlignment="Top"/>
+                       Margin="0,5"/>
 
-                    <TextBlock Text="{Binding AverageFps, StringFormat='FPS: {0:F1}'}"
-                       Foreground="LightGreen" FontSize="20"
+                    <TextBlock Text="{Binding AverageFps2, StringFormat='FPS: {0:F1}'}"
+                      FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#00FF00" FontSize="20"
                        Canvas.Left="210" Canvas.Top="70"/>
 
                     <!-- Кнопка Головне меню -->
-                    <Button Content="Main Menu"
+                    <Button Content="В МЕНЮ"
+                            Style="{StaticResource PixelButtonStyle}"
                     Width="100" Height="40" FontSize="16"
-                    Background="#FF2E8B57" Foreground="White"
-                    BorderThickness="0" Cursor="Hand" Canvas.Left="340" Padding="5"
-                    Command="{Binding ShowMenuCommand}">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                <Setter Property="RenderTransform">
-                                    <Setter.Value>
-                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                    </Setter.Value>
-                                </Setter>
-                                <Style.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#FF3CB371"/>
-                                        <Setter Property="RenderTransform">
-                                            <Setter.Value>
-                                                <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
+                    Foreground="White"
+                     Cursor="Hand" Canvas.Left="340" Padding="5"
+                    Command="{Binding ShowMenuCommand}" HorizontalAlignment="Center" VerticalAlignment="Top">
+
                     </Button>
                 </Canvas>
             </DockPanel>
@@ -265,13 +303,15 @@
             <!-- Нижній HUD -->
             <DockPanel Canvas.Bottom="-160" Height="160" Background="#222222" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
-                    <TextBlock Text="Speed:" FontSize="16" Foreground="White"
+                    <TextBlock Text="Speed:" FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
                            Canvas.Left="10" Canvas.Top="10"/>
                     <ProgressBar Width="150" Height="16"
-                             Value="{Binding Player2.Speed}"
-                             Maximum="15"
-                             Canvas.Left="70" Canvas.Top="10"
-                             Background="Gray" Foreground="LimeGreen"/>
+             Value="{Binding Player2.Speed}"
+             Maximum="15"
+             Canvas.Left="70" Canvas.Top="10"
+             Style="{StaticResource PixelProgressBarStyle}"/>
                     <TextBlock Text="{Binding Player2.SpeedInKm, StringFormat=' {0:F0} km/h'}"
                            FontSize="14" Foreground="White"
                            Canvas.Left="230" Canvas.Top="10"/>
@@ -325,32 +365,64 @@
                 Visibility="{Binding IsGameOverVisibility2}"
                 Width="440" Height="600">
                 <TextBlock Text="АВАРІЯ!"
-                       FontSize="40" Foreground="White"
-                       Canvas.Left="154" Canvas.Top="144"/>
+                        FontFamily="Courier New"
+                       FontSize="40"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                       HorizontalAlignment="Center" Canvas.Left="154" Canvas.Top="144"/>
                 <TextBlock Text="{Binding GameOverMessage2}"
-                       FontSize="20" FontWeight="Bold" Foreground="Gold"
+                         FontSize="20" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="Gold"
                        Canvas.Left="30" Canvas.Top="375"/>
                 <TextBlock Text="Поточний баланс:"
-                       FontSize="24" Foreground="White"
+                        FontSize="24" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
                        Canvas.Left="30" Canvas.Top="430"/>
                 <TextBlock Text="{Binding CurrentMoney2}"
-                       FontSize="28" FontWeight="Bold"
-                       Foreground="LightGreen"
-                       Canvas.Left="235" Canvas.Top="425"/>
-                <Button Content="Спробувати знову"
+                       FontSize="28" FontFamily="Courier New"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                       Canvas.Left="265" Canvas.Top="425"/>
+                <Button Content="СПРОБУВАТИ ЗНОВУ"
+                                                                Visibility="{Binding IsBothGameOverVisibility2}"
+
                     Width="220" Height="60" FontSize="18"
-                    FontWeight="SemiBold" Background="#FF1E90FF"
-                    Foreground="White" BorderThickness="0"
+                                              Style="{StaticResource PixelButtonStyle}"
+
                     Cursor="Hand" Padding="10"
                     Canvas.Left="115" Canvas.Top="215"
                     Command="{Binding RestartViewCommand}"/>
-                <Button Content="Головне меню"
-                    Width="142" Height="44" FontSize="18"
-                    FontWeight="SemiBold" Background="#224378"
-                    Foreground="White" BorderThickness="0"
+                <Button Content="ГОЛОВНЕ МЕНЮ"
+                                                                Visibility="{Binding IsBothGameOverVisibility2}"
+
+                    Width="142" Height="44" FontSize="16"
+                                                                 Style="{StaticResource PixelButtonStyle}"
+
                     Cursor="Hand" Padding="10"
                     Canvas.Left="154" Canvas.Top="300"
                     Command="{Binding ShowMenuCommand}"/>
+            </Canvas>
+            <!-- Pause Overlay -->
+            <Canvas x:Name="PauseOverlay2"
+                Panel.ZIndex="100"
+                Background="#88000000"
+                Visibility="{Binding PauseOverlayVisibility}"
+                Width="440" Height="600">
+                <TextBlock Text="Гра на паузі"
+                       FontFamily="Courier New"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       Foreground="#FF00FF"
+                       HorizontalAlignment="Center"
+                       Canvas.Left="95" Canvas.Top="215"/>
+                <Button Content="Продовжити"
+                    Command="{Binding TogglePauseCommand}"
+                         FontSize="18"
+                                                                 Style="{StaticResource PixelButtonStyle}"
+                    Canvas.Left="154" Canvas.Top="300"
+                    Width="150" Height="40"/>
             </Canvas>
         </Canvas>
     </Grid>

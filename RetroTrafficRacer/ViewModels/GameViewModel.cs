@@ -73,19 +73,27 @@ namespace RetroTrafficRacer.ViewModels
             {
                 PlayerMoney2 = GameSession.Instance.CurrentPlayer2.Money;
                 PlayerName2 = GameSession.Instance.CurrentPlayer2.PlayerName;
+                 InitializePlayerCar();
+            InitializeCommands();
+            InitializeTrafficPool();
+            _stopwatch.Start();
                 InitializePlayer2Car();
                 InitializeTrafficPool2();
                 _stopwatch2.Start();
                 IsTwoPlayersMode = true;
                 CompositionTarget.Rendering += GameLoop2;
+                            CompositionTarget.Rendering += GameLoop;
+
             }
+            else { 
             InitializePlayerCar();
             InitializeCommands();
             InitializeTrafficPool();
             _stopwatch.Start();
             CompositionTarget.Rendering += GameLoop;
         }
-
+        }
+    
         #region Player Initialization
 
         private void InitializePlayerCar()
@@ -270,7 +278,43 @@ namespace RetroTrafficRacer.ViewModels
                 _ => 1.0
             };
         }
+        private bool _isBothGameOver = false;
+        public bool IsBothGameOver
+        {
+            get => _isBothGameOver;
+            set
+            {
+                if (SetProperty(ref _isBothGameOver, value))
+                {
+                    IsBothGameOverVisibility = value ? Visibility.Visible : Visibility.Collapsed;
+                }
+            }
+        }
+        private Visibility _isBothGameOverVisibility = Visibility.Collapsed;
+        public Visibility IsBothGameOverVisibility
+        {
+            get => _isBothGameOverVisibility;
+            set => SetProperty(ref _isBothGameOverVisibility, value);
+        }
 
+        private bool _isBothGameOver2;
+        public bool IsBothGameOver2
+        {
+            get => _isBothGameOver2;
+            set
+            {
+                if (SetProperty(ref _isBothGameOver2, value))
+                {
+                    IsBothGameOverVisibility2 = value ? Visibility.Visible : Visibility.Collapsed;
+                }
+            }
+        }
+        private Visibility _isBothGameOverVisibility2 = Visibility.Collapsed;
+        public Visibility IsBothGameOverVisibility2
+        {
+            get => _isBothGameOverVisibility2;
+            set => SetProperty(ref _isBothGameOverVisibility2, value);
+        }
 
         private Visibility _gameOverVisibility = Visibility.Collapsed;
         public Visibility IsGameOverVisibility
@@ -410,7 +454,7 @@ namespace RetroTrafficRacer.ViewModels
                 Player.MoveLeft();
             else if (Keyboard.IsKeyDown(Key.D))
                 Player.MoveRight();
-
+            if(Keyboard.IsKeyDown(Key.Escape)) IsPaused = !IsPaused;
             UpdateTraffic();
             Road.Update(Player.Speed);
             CheckCollisions();
@@ -420,7 +464,7 @@ namespace RetroTrafficRacer.ViewModels
         }
         private void GameLoop2(object? sender, EventArgs e)
         {
-            if (IsPaused) return;
+            if (IsPaused || IsGameOver2) return;
 
             _stopwatch2.Stop();
             var frameTime2 = _stopwatch2.Elapsed.TotalSeconds;
@@ -647,32 +691,33 @@ namespace RetroTrafficRacer.ViewModels
 
         private void UpdateTraffic()
         {
-            foreach (var car in Traffic.ToList())
-            {
-                // Знайти авто безпосередньо попереду в тій же смузі (lane)
-                var carAhead = Traffic
-                    .Where(other => other != car && other.PositionX == car.PositionX && other.PositionY < car.PositionY)
-                    .OrderByDescending(other => other.PositionY)
-                    .FirstOrDefault();
+            // 1. Групуємо всі машини по смузі (PositionX)
+            var laneGroups = Traffic
+                .GroupBy(car => car.PositionX)
+                .ToDictionary(g => g.Key, g => g.OrderBy(c => c.PositionY).ToList()); // від найвище до найнижче
 
-                if (carAhead != null)
+            foreach (var car in Traffic)
+            {
+                if (!laneGroups.TryGetValue(car.PositionX, out var carsInLane))
+                    continue;
+
+                // 2. Знаходимо машину попереду (з меншою PositionY)
+                var index = carsInLane.IndexOf(car);
+                if (index > 0) // є машина перед нами
                 {
+                    var carAhead = carsInLane[index - 1];
                     double gap = car.PositionY - carAhead.PositionY;
 
                     if (gap < MinGap)
-                    {
-                        // Якщо занадто близько - зменшити швидкість, щоб не накладатися
                         car.Speed = Math.Min(car.Speed, carAhead.Speed);
-                    }
                     else
-                    {
-                        // Можна плавно збільшувати швидкість до базової
-                        car.Speed = Math.Min(car.Speed + 0.1, 3); // наприклад
-                    }
+                        car.Speed = Math.Min(car.Speed + 0.1, 3);
                 }
 
+                // 3. Оновлюємо позицію
                 car.UpdatePosition(Player.Speed);
 
+                // 4. Обгони
                 if (car.PositionY < Player.PositionY && !overtakeLock)
                 {
                     OvertakeCount += Player.Speed;
@@ -685,6 +730,7 @@ namespace RetroTrafficRacer.ViewModels
                     bumperOvertakeLock = true;
                 }
 
+                // 5. Респавн
                 if (car.PositionY > 1000)
                 {
                     TryRespawnTrafficCarFromPool(car);
@@ -693,54 +739,64 @@ namespace RetroTrafficRacer.ViewModels
                 }
             }
         }
+
         private void UpdateTraffic2()
         {
-            foreach (var car in Traffic2.ToList())
+            // Групуємо машини по lane (позиція X), сортуємо по PositionY (від найвищого до найнижчого)
+            var laneGroups = Traffic2
+                .GroupBy(c => c.PositionX)
+                .ToDictionary(
+                    g => g.Key,
+                    g => g.OrderByDescending(c => c.PositionY).ToList()
+                );
+
+            foreach (var lane in laneGroups)
             {
-                // Знайти авто безпосередньо попереду в тій же смузі (lane)
-                var carAhead = Traffic2
-                    .Where(other => other != car && other.PositionX == car.PositionX && other.PositionY < car.PositionY)
-                    .OrderByDescending(other => other.PositionY)
-                    .FirstOrDefault();
+                var carsInLane = lane.Value;
 
-                if (carAhead != null)
+                for (int i = 0; i < carsInLane.Count; i++)
                 {
-                    double gap = car.PositionY - carAhead.PositionY;
+                    var car = carsInLane[i];
+                    Car? carAhead = (i > 0) ? carsInLane[i - 1] : null;
 
-                    if (gap < MinGap)
+                    if (carAhead != null)
                     {
-                        // Якщо занадто близько - зменшити швидкість, щоб не накладатися
-                        car.Speed = Math.Min(car.Speed, carAhead.Speed);
+                        double gap = car.PositionY - carAhead.PositionY;
+
+                        if (gap < MinGap)
+                        {
+                            car.Speed = Math.Min(car.Speed, carAhead.Speed);
+                        }
+                        else
+                        {
+                            car.Speed = Math.Min(car.Speed + 0.1, 3);
+                        }
                     }
-                    else
+
+                    car.UpdatePosition(Player2.Speed);
+
+                    if (car.PositionY < Player2.PositionY && !overtakeLock2)
                     {
-                        // Можна плавно збільшувати швидкість до базової
-                        car.Speed = Math.Min(car.Speed + 0.1, 3); // наприклад
+                        OvertakeCount2 += Player2.Speed;
+                        overtakeLock2 = true;
                     }
-                }
 
-                car.UpdatePosition(Player2.Speed);
+                    if (car.PositionX == Player2.PositionX && !bumperOvertakeLock2)
+                    {
+                        OvertakeCount2 += 10 + Player2.Speed;
+                        bumperOvertakeLock2 = true;
+                    }
 
-                if (car.PositionY < Player2.PositionY && !overtakeLock2)
-                {
-                    OvertakeCount2 += Player2.Speed;
-                    overtakeLock2 = true;
-                }
-
-                if (car.PositionX == Player2.PositionX && !bumperOvertakeLock2)
-                {
-                    OvertakeCount2 += 10 + Player2.Speed;
-                    bumperOvertakeLock2 = true;
-                }
-
-                if (car.PositionY > 1000)
-                {
-                    TryRespawnTrafficCarFromPool2(car);
-                    overtakeLock2 = false;
-                    bumperOvertakeLock2 = false;
+                    if (car.PositionY > 1000)
+                    {
+                        TryRespawnTrafficCarFromPool2(car);
+                        overtakeLock2 = false;
+                        bumperOvertakeLock2 = false;
+                    }
                 }
             }
         }
+
 
 
         private void TryRespawnTrafficCarFromPool(TrafficCar car)
@@ -903,6 +959,7 @@ namespace RetroTrafficRacer.ViewModels
             EarnedMoney = finalReward;
 
             IsGameOver = true;
+            if(IsGameOver && IsGameOver2 || selectedGameMode==GameMode.SinglePlayer) IsBothGameOver = true;
             CompositionTarget.Rendering -= GameLoop;
         }
         private void OnCollision2()
@@ -950,6 +1007,7 @@ namespace RetroTrafficRacer.ViewModels
             EarnedMoney2 = finalReward2;
 
             IsGameOver2 = true;
+            if (IsGameOver && IsGameOver2) IsBothGameOver2 = true;
             CompositionTarget.Rendering -= GameLoop2;
         }
 

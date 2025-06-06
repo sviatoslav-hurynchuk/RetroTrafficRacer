@@ -124,7 +124,7 @@
                 </Button.Effect>
             </Button>
             <Button Command="{Binding SetSinglePlayerCommand}"
-        Style="{StaticResource PixelModeButtonStyle}">
+        Style="{StaticResource PixelModeButtonStyle}" Width="170">
                 <Button.ContentTemplate>
                     <DataTemplate>
                         <TextBlock FontFamily="Courier New"
@@ -147,7 +147,7 @@
             </Button>
 
             <Button Command="{Binding SetTwoPlayersCommand}"
-        Style="{StaticResource PixelModeButtonStyle2}">
+        Style="{StaticResource PixelModeButtonStyle2}"  Width="170">
                 <Button.ContentTemplate>
                     <DataTemplate>
                         <TextBlock FontFamily="Courier New"
@@ -177,10 +177,10 @@
                        Margin="0,5"/>
 
             <Button Content="▶ ПОЧАТИ ГРУ" Command="{Binding ShowGameCommand}" Style="{StaticResource PixelButtonStyle}" Background="#0000FF" Foreground="White"/>
-            <Button Content="⛽ ГАРАЖ" Command="{Binding ShowGarageCommand}" Style="{StaticResource PixelButtonStyle}" Background="#222222"/>
-            <Button Content="⚙ НАЛАШТУВАННЯ" Command="{Binding ShowSettingsCommand}" Style="{StaticResource PixelButtonStyle}" Background="#333333"/>
-            <Button Content="★ ТАБЛИЦЯ ЛІДЕРІВ" Command="{Binding ShowLeaderboardCommand}" Style="{StaticResource PixelButtonStyle}" Background="#444400"/>
-            <Button Content="⏻ ВИХІД" Command="{Binding QuitCommand}" Style="{StaticResource PixelButtonStyle}" Background="#550000"/>
+            <Button Content="⛽ ГАРАЖ" Width="220" Command="{Binding ShowGarageCommand}" Style="{StaticResource PixelButtonStyle}" Background="#222222"/>
+            <Button Content="⚙ НАЛАШТУВАННЯ" Width="220" Command="{Binding ShowSettingsCommand}" Style="{StaticResource PixelButtonStyle}" Background="#333333"/>
+            <Button Content="★ ТАБЛИЦЯ ЛІДЕРІВ" Width="220" Command="{Binding ShowLeaderboardCommand}" Style="{StaticResource PixelButtonStyle}" Background="#444400"/>
+            <Button Content="⏻ ВИХІД" Width="150" Command="{Binding QuitCommand}" Style="{StaticResource PixelButtonStyle}" Background="#550000"/>
 
            
 
