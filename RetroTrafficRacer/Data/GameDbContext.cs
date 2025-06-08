@@ -20,12 +20,10 @@ public class GameDbContext : DbContext
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder); // додай це на початок або кінець
-        // Композитний ключ для таблиці зв’язку
+        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<OwnedCar>()
             .HasKey(oc => new { oc.PlayerProfileId, oc.CarId });
 
-        // Зв’язки
         modelBuilder.Entity<OwnedCar>()
             .HasOne(oc => oc.PlayerProfile)
             .WithMany(p => p.OwnedCars)
@@ -36,7 +34,6 @@ public class GameDbContext : DbContext
             .WithMany()
             .HasForeignKey(oc => oc.CarId);
 
-        // One-to-many для ScoreEntry
         modelBuilder.Entity<ScoreEntry>()
             .HasOne(s => s.PlayerProfile)
             .WithMany(p => p.ScoreEntries)

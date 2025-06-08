@@ -8,7 +8,6 @@
         <converters:DifficultyToBrushConverter x:Key="DifficultyColorConverter"/>
         <converters:BoolToBrushConverter x:Key="BoolToBrushConverter"/>
 
-        <!-- Піксельний стиль кнопки -->
         <Style x:Key="PixelButtonStyle" TargetType="Button">
             <Setter Property="FontFamily" Value="Courier New"/>
             <Setter Property="FontSize" Value="18"/>
@@ -43,7 +42,6 @@
                 </Setter.Value>
             </Setter>
             <Style.Triggers>
-                <!-- Тригер для обраного режиму -->
                 <DataTrigger Binding="{Binding IsSinglePlayerSelected}" Value="True">
                     <Setter Property="Background" Value="#00FF00"/>
                     <Setter Property="Foreground" Value="Black"/>

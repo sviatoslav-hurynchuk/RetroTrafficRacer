@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="RetroTrafficRacer.Models.Car" Collapsed="true">
+    <Position X="7.25" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAICAAAABQgAEQQgYAEEIEaBgAECAQAAAEBAAAABIAA=</HashCode>
+      <FileName>Models\Car.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="RetroTrafficRacer.Models.PlayerCar" Collapsed="true">
+    <Position X="6" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAIAECAAABAAABAACAAAAAEIQAAAIAAAAAA=</HashCode>
+      <FileName>Models\PlayerCar.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.Models.PlayerProfile" Collapsed="true">
+    <Position X="35.75" Y="28" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAEQAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAgAQBAAAAA=</HashCode>
+      <FileName>Models\PlayerProfile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.Models.TrafficCar" Collapsed="true">
+    <Position X="8.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAABAAAAAAAAAAAAAAAAg=</HashCode>
+      <FileName>Models\TrafficCar.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.ViewModels.BaseViewModel" Collapsed="true">
+    <Position X="7.5" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAgAEAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\BaseViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="RetroTrafficRacer.ViewModels.GameSettingsViewModel" Collapsed="true">
+    <Position X="3" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAgAAAAAABAIAAAAAARAAAAAAAAAAA=</HashCode>
+      <FileName>ViewModels\GameSettingsViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.ViewModels.GameViewModel" Collapsed="true">
+    <Position X="5.5" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gxkk+9qIUIIQoA0B55FJ3SEmCoVCDwihIYioczKUQJk=</HashCode>
+      <FileName>ViewModels\GameViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.ViewModels.GarageViewModel" Collapsed="true">
+    <Position X="7.5" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CcAAZkACEAACBAACIAwAhAAAAAAAABQAAGAAIQAAAAo=</HashCode>
+      <FileName>ViewModels\GarageViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.ViewModels.LeaderboardViewModel" Collapsed="true">
+    <Position X="9.75" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAABAIBAAAAAAAAQAAAAAAAAAEAA=</HashCode>
+      <FileName>ViewModels\LeaderboardViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.ViewModels.LoginViewModel" Collapsed="true">
+    <Position X="12" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAUAgoAABAEAAAAAAAAACAAAAAAAAEAIEAAQAACIAQA=</HashCode>
+      <FileName>ViewModels\LoginViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.ViewModels.MainMenuViewModel" Collapsed="true">
+    <Position X="14.25" Y="8.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="RetroTrafficRacer.ViewModels.MainMenuViewModel.GameMode" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>ViewModels\MainMenuViewModel.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+      <Enum Name="RetroTrafficRacer.ViewModels.MainMenuViewModel.PlayerMode" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>ViewModels\MainMenuViewModel.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAARgEIAgAEABAEAAgyAQYEAAAAAEACJAQkBgUAQAAA=</HashCode>
+      <FileName>ViewModels\MainMenuViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MainViewModel" Collapsed="true">
+    <Position X="0.75" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAACAAAAQAAAIAGAAAAAABAAAACAAAAAAAAhABA=</HashCode>
+      <FileName>ViewModels\MainViewModel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="RetroTrafficRacer.Views.GameView" BaseTypeListCollapsed="true">
+    <Position X="5.25" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAAAAgAAAAAAAAAABAAAAAAAAA=</HashCode>
+      <FileName>Views\GameView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="RetroTrafficRacer.Views.GarageView" BaseTypeListCollapsed="true">
+    <Position X="7.5" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Views\GarageView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="RetroTrafficRacer.Views.LeaderboardView" BaseTypeListCollapsed="true">
+    <Position X="9.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Views\LeaderboardView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="RetroTrafficRacer.Views.LoginView" BaseTypeListCollapsed="true">
+    <Position X="12" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Views\LoginView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="RetroTrafficRacer.Views.MainMenuView" BaseTypeListCollapsed="true">
+    <Position X="14.25" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Views\MainMenuView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="RetroTrafficRacer.Views.MainWindow" BaseTypeListCollapsed="true">
+    <Position X="0.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Views\MainWindow.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="RetroTrafficRacer.Views.SettingsView" BaseTypeListCollapsed="true">
+    <Position X="3" Y="6.25" Width="1.5" />
+    <NestedTypes>
+      <Class Name="RetroTrafficRacer.Views.SettingsView.DifficultyExtensions" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Views\SettingsView.xaml.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Views\SettingsView.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

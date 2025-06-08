@@ -16,10 +16,8 @@ namespace RetroTrafficRacer.ViewModels
 
         public ObservableCollection<ScoreEntry> TopScores { get; set; }
 
-        // Подія для навігації назад
         public event Action RequestNavigateToMenu;
 
-        // Команда для кнопки
         public ICommand NavigateToMenuCommand { get; }
 
         public LeaderboardViewModel()
@@ -33,11 +31,11 @@ namespace RetroTrafficRacer.ViewModels
         {
             var top = _context.ScoreEntries
                 .Include(se => se.PlayerProfile)
-                .AsEnumerable() // переходимо до LINQ to Objects
+                .AsEnumerable() 
                 .GroupBy(se => se.PlayerProfileId)
-                .Select(g => g.OrderByDescending(se => se.Score).First()) // найкращий запис для кожного гравця
-                .OrderByDescending(se => se.Score) // сортуємо по рейтингу
-                .Take(20) // беремо топ 10
+                .Select(g => g.OrderByDescending(se => se.Score).First()) 
+                .OrderByDescending(se => se.Score) 
+                .Take(20) 
                 .ToList();
 
             TopScores = new ObservableCollection<ScoreEntry>(

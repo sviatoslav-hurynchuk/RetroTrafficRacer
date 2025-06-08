@@ -27,9 +27,7 @@
         </Style>
         <Style x:Key="PixelProgressBarStyle" TargetType="ProgressBar">
             <Setter Property="Foreground" Value="#00FF00"/>
-            <!-- зелена смужка -->
             <Setter Property="Background" Value="#000000"/>
-            <!-- чорне тло -->
             <Setter Property="Height" Value="16"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -60,10 +58,8 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Player 1 Area -->
         <Canvas Grid.Column="0" Background="#9a9a9a">
 
-            <!-- Верхній HUD -->
             <DockPanel Canvas.Top="-160"  Height="160" Background="Black" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
                     <TextBlock Text="RETRO TRAFFIC RACER" 
@@ -83,14 +79,12 @@
                        FontWeight="Bold"
                        Foreground="#FF00FF"
                            Canvas.Right="10" Canvas.Top="70" Canvas.Left="8" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <!-- Score -->
                     <TextBlock Text="{Binding OvertakeCount, StringFormat='Score:{0:F0}'}"
                      FontFamily="Courier New"
                        FontWeight="Bold"
                        Foreground="#FF00FF" FontSize="16"
                        Canvas.Left="340" Canvas.Top="70"/>
 
-                    <!-- Difficulty -->
                     <TextBlock Text="{Binding CurrentDifficulty, StringFormat='СКЛАДНІСТЬ: {0}'}"
                        FontFamily="Courier New"
                        FontSize="16"
@@ -105,7 +99,6 @@
                        Foreground="#00FF00"
                        Canvas.Left="210" Canvas.Top="70"/>
 
-                    <!-- Кнопка Головне меню -->
                     <Button Content="В МЕНЮ"
                             Style="{StaticResource PixelButtonStyle}"
                     Width="100" Height="40" FontSize="16"
@@ -117,7 +110,6 @@
                 </Canvas>
             </DockPanel>
 
-            <!-- Нижній HUD -->
             <DockPanel Canvas.Bottom="-160" Height="160" Background="#222222" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
                     <TextBlock Text="Speed:" FontSize="16" 
@@ -139,22 +131,18 @@
                 </Canvas>
             </DockPanel>
 
-            <!-- Основна Canvas-сцена -->
             <Canvas x:Name="GameCanvas" Panel.ZIndex="1">
 
-                <!-- Дороги -->
                 <Image x:Name="Road1" Source="pack://application:,,,/Assets/Road.png"
                    Width="440" Canvas.Left="0" Canvas.Top="{Binding Road.Road1Y}"/>
                 <Image x:Name="Road2" Source="pack://application:,,,/Assets/Road.png"
                    Width="440" Canvas.Left="0" Canvas.Top="{Binding Road.Road2Y}"/>
 
-                <!-- Гравець -->
                 <Image Source="{Binding Player.ImageSource}"
                    Canvas.Left="{Binding Player.PositionX}"
                    Canvas.Top="{Binding Player.PositionY}"
                    Width="{Binding Player.Width}" Height="{Binding Player.Height}"/>
 
-                <!-- Трафік -->
                 <ItemsControl ItemsSource="{Binding Traffic}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -177,7 +165,6 @@
                 </ItemsControl>
             </Canvas>
 
-            <!-- Game Over Overlay -->
             <Canvas x:Name="GameOverOverlay"
                 Background="#AA000000" Panel.ZIndex="10"
                 Visibility="{Binding IsGameOverVisibility}"
@@ -222,7 +209,6 @@
                     Command="{Binding ShowMenuCommand}"/>
             </Canvas>
 
-            <!-- Pause Overlay -->
             <Canvas x:Name="PauseOverlay"
                 Panel.ZIndex="100"
                 Background="#88000000"
@@ -244,9 +230,7 @@
             </Canvas>
         </Canvas>
 
-        <!-- Player 2 Area -->
         <Canvas Grid.Column="1" Background="#9a9a9a" Visibility="{Binding IsTwoPlayersMode, Converter={StaticResource BoolToVisibilityConverter}}">
-            <!-- Верхній HUD -->
             <DockPanel Canvas.Top="-160"  Height="160" Background="Black" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
                     <TextBlock Text="RETRO TRAFFIC RACER" 
@@ -266,14 +250,12 @@
                        FontWeight="Bold"
                        Foreground="#FF00FF"
                            Canvas.Right="10" Canvas.Top="70" Canvas.Left="8" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                    <!-- Score -->
                     <TextBlock Text="{Binding OvertakeCount2, StringFormat='Score:{0:F0}'}"
                       FontFamily="Courier New"
                        FontWeight="Bold"
                        Foreground="#FF00FF" FontSize="16"
                        Canvas.Left="340" Canvas.Top="70"/>
 
-                    <!-- Difficulty -->
                     <TextBlock Text="{Binding CurrentDifficulty, StringFormat='СКЛАДНІСТЬ: {0}'}"
                        FontFamily="Courier New"
                        FontSize="16"
@@ -288,7 +270,6 @@
                        Foreground="#00FF00" FontSize="20"
                        Canvas.Left="210" Canvas.Top="70"/>
 
-                    <!-- Кнопка Головне меню -->
                     <Button Content="В МЕНЮ"
                             Style="{StaticResource PixelButtonStyle}"
                     Width="100" Height="40" FontSize="16"
@@ -300,7 +281,6 @@
                 </Canvas>
             </DockPanel>
 
-            <!-- Нижній HUD -->
             <DockPanel Canvas.Bottom="-160" Height="160" Background="#222222" Panel.ZIndex="5">
                 <Canvas Width="440" Height="60">
                     <TextBlock Text="Speed:" FontSize="16"
@@ -321,22 +301,18 @@
                 </Canvas>
             </DockPanel>
 
-            <!-- Основна Canvas-сцена -->
             <Canvas x:Name="GameCanvas2" Panel.ZIndex="1">
 
-                <!-- Дороги -->
                 <Image x:Name="Road12" Source="pack://application:,,,/Assets/Road.png"
                    Width="440" Canvas.Left="0" Canvas.Top="{Binding Road2.Road1Y}"/>
                 <Image x:Name="Road22" Source="pack://application:,,,/Assets/Road.png"
                    Width="440" Canvas.Left="0" Canvas.Top="{Binding Road2.Road2Y}"/>
 
-                <!-- Гравець -->
                 <Image Source="{Binding Player2.ImageSource}"
                    Canvas.Left="{Binding Player2.PositionX}"
                    Canvas.Top="{Binding Player2.PositionY}"
                    Width="{Binding Player2.Width}" Height="{Binding Player2.Height}"/>
 
-                <!-- Трафік -->
                 <ItemsControl ItemsSource="{Binding Traffic2}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -359,7 +335,6 @@
                 </ItemsControl>
             </Canvas>
 
-            <!-- Game Over Overlay -->
             <Canvas x:Name="GameOverOverlay2"
                 Background="#AA000000" Panel.ZIndex="100"
                 Visibility="{Binding IsGameOverVisibility2}"
@@ -404,7 +379,6 @@
                     Canvas.Left="154" Canvas.Top="300"
                     Command="{Binding ShowMenuCommand}"/>
             </Canvas>
-            <!-- Pause Overlay -->
             <Canvas x:Name="PauseOverlay2"
                 Panel.ZIndex="100"
                 Background="#88000000"

@@ -22,9 +22,8 @@ namespace RetroTrafficRacer.Models
         public Difficulty Difficulty { get; set; }
 
         [Required]
-        public TimeSpan SurvivalTime { get; set; } // Скільки часу гравець протримався
 
-        public int CarId { get; set; } // ID авто, яким гравець грав
+        public int CarId { get; set; } 
 
         public DateTime DateAchieved { get; set; } = DateTime.Now;
     }

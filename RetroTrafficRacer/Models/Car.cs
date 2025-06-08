@@ -16,7 +16,6 @@ namespace RetroTrafficRacer.Models
         public string CarInfo { get; set; } = string.Empty;
         public int Price { get; set; }
 
-        // 🎯 Фішки авто (зберігаються в базу)
         public double MaxSpeed { get; set; }
         public double TurnSpeed { get; set; }
         public bool HasSecondLife { get; set; } = false;

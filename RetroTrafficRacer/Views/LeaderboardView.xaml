@@ -4,7 +4,6 @@
              Background="Black">
 
     <UserControl.Resources>
-        <!-- Стиль кнопки в піксельному стилі, як у MainMenuView -->
         <Style x:Key="PixelButtonStyle" TargetType="Button">
             <Setter Property="FontFamily" Value="Courier New"/>
             <Setter Property="FontSize" Value="16"/>
@@ -54,7 +53,6 @@
           Width="450">
 
                 <DataGrid.Resources>
-                    <!-- Стиль заголовка -->
                     <Style TargetType="DataGridColumnHeader">
                         <Setter Property="Background" Value="#0A0A14"/>
                         <Setter Property="Foreground" Value="#33FF00"/>
@@ -66,7 +64,6 @@
                         <Setter Property="HorizontalContentAlignment" Value="Center"/>
                     </Style>
 
-                    <!-- Стиль рядків -->
                     <Style TargetType="DataGridRow">
                         <Setter Property="Background" Value="#12121F"/>
                         <Setter Property="Foreground" Value="#33FF00"/>
@@ -81,7 +78,6 @@
                         </Setter>
                     </Style>
 
-                    <!-- Стиль клітинок -->
                     <Style TargetType="DataGridCell">
                         <Setter Property="Background" Value="Transparent"/>
                         <Setter Property="Foreground" Value="#33FF00"/>

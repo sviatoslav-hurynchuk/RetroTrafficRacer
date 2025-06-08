@@ -41,7 +41,6 @@ namespace RetroTrafficRacer.ViewModels
         public string CarInfo => CurrentCar?.CarInfo ?? string.Empty;
         public string CarName => CurrentCar?.Name ?? string.Empty;
 
-        // Перевірка власності через проміжну таблицю OwnedCars
         public bool IsCurrentCarOwned => CurrentCar != null && Player.OwnedCars.Any(oc => oc.CarId == CurrentCar.Id);
         public bool CanBuyCurrentCar => CurrentCar != null && !IsCurrentCarOwned && PlayerMoney >= CurrentCar.Price;
         public bool IsCurrentCarSelected => CurrentCar?.Id == Player.SelectedCarId;
@@ -58,7 +57,6 @@ namespace RetroTrafficRacer.ViewModels
         {
             _context = new GameDbContext();
 
-            // Завантажуємо PlayerProfile разом з OwnedCars і машинами OwnedCars
             Player = _context.PlayerProfiles
                 .Include(p => p.OwnedCars)
                     .ThenInclude(oc => oc.Car)
@@ -107,7 +105,6 @@ namespace RetroTrafficRacer.ViewModels
             {
                 Player.Money -= CurrentCar.Price;
 
-                // Створюємо запис у проміжній таблиці OwnedCar
                 var ownedCar = new OwnedCar
                 {
                     PlayerProfileId = Player.PlayerProfileId,
@@ -144,32 +141,25 @@ namespace RetroTrafficRacer.ViewModels
         {
             using var context = new GameDbContext();
 
-            // Оновлення вибраної машини в базі
             var dbPlayer = context.PlayerProfiles.First(p => p.PlayerProfileId == Player.PlayerProfileId);
             dbPlayer.SelectedCarId = car.Id;
             context.SaveChanges();
 
-            // Оновлення локального профілю гравця
             Player.SelectedCarId = car.Id;
 
-            // Оновлення позначки вибраної машини
             foreach (var c in AvailableCars)
                 c.IsSelected = (c.Id == car.Id);
 
-            // Застосування вибраної машини до цього ViewModel
             CurrentCar = car;
 
-            // Повідомлення прив’язаних властивостей
             OnPropertyChanged(nameof(IsCurrentCarOwned));
             OnPropertyChanged(nameof(CanBuyCurrentCar));
             OnPropertyChanged(nameof(IsCurrentCarSelected));
             RaiseCommandStates();
 
-            // 🧠 Синхронізація з GameSession (глобальний стан гри)
             GameSession.Instance.CurrentPlayer.SelectedCarId = car.Id;
             GameSession.Instance.CurrentCar = car;
 
-            // (опційно) Якщо GameViewModel або інші ViewModel мають OnPropertyChanged-залежності — варто тригернути їх теж
         }
 
 

@@ -55,13 +55,13 @@ namespace RetroTrafficRacer.ViewModels
 
         private double _lastPlayerX;
         private DateTime _lastMovementTime;
-        private readonly TimeSpan _idleThreshold = TimeSpan.FromSeconds(4); // скільки секунд без руху — вважаємо завис
-        private readonly double _movementTolerance = 0; // допустимий дрібний рух (наприклад, вібрація)
+        private readonly TimeSpan _idleThreshold = TimeSpan.FromSeconds(4); 
+        private readonly double _movementTolerance = 0; 
 
         private double _lastPlayerX2;
         private DateTime _lastMovementTime2;
-        private readonly TimeSpan _idleThreshold2 = TimeSpan.FromSeconds(4); // скільки секунд без руху — вважаємо завис
-        private readonly double _movementTolerance2 = 0; // допустимий дрібний рух (наприклад, вібрація)
+        private readonly TimeSpan _idleThreshold2 = TimeSpan.FromSeconds(4);
+        private readonly double _movementTolerance2 = 0; 
         private GameMode selectedGameMode;
         public GameViewModel(GameMode selectedGameMode1)
         {
@@ -99,20 +99,16 @@ namespace RetroTrafficRacer.ViewModels
         private void InitializePlayerCar()
         {
             int selectedCarId = GameSession.Instance.CurrentPlayer?.SelectedCarId ?? -1;
-
-            // Отримуємо автомобіль із бази даних без відстеження (read-only)
             var selectedCar = _db.Cars.AsNoTracking().FirstOrDefault(c => c.Id == selectedCarId);
 
             if (selectedCar == null)
             {
-                // Вибираємо перший автомобіль як fallback
                 selectedCar = _db.Cars.AsNoTracking().FirstOrDefault();
 
                 if (selectedCar != null && GameSession.Instance.CurrentPlayer != null)
                 {
                     GameSession.Instance.CurrentPlayer.SelectedCarId = selectedCar.Id;
 
-                    // Оновлюємо профіль гравця у базі
                     var trackedPlayer = _db.PlayerProfiles.Find(GameSession.Instance.CurrentPlayer.PlayerProfileId);
                     if (trackedPlayer != null)
                     {
@@ -121,16 +117,15 @@ namespace RetroTrafficRacer.ViewModels
                     }
                 }
             }
-
             Player = new PlayerCar
             {
                 PositionX = 200,
                 PositionY = 400,
                 Width = 62,
                 Height = 124,
-                Speed = 3, // Використовуємо MaxSpeed як Speed
-                MaxSpeed = selectedCar?.MaxSpeed ?? 3, // Використовуємо MaxSpeed як Speed
-                TurnSpeed = selectedCar?.TurnSpeed ?? 1, // Використовуємо TurnAbility як TurnSpeed
+                Speed = 3, 
+                MaxSpeed = selectedCar?.MaxSpeed ?? 3,
+                TurnSpeed = selectedCar?.TurnSpeed ?? 1,
                 HasSecondLife = selectedCar?.HasSecondLife ?? false,
                 ImageSource = selectedCar?.ImageSource ?? "../Assets/Countach.png"
             };
@@ -139,19 +134,16 @@ namespace RetroTrafficRacer.ViewModels
         {
             int selectedCarId2 = GameSession.Instance.CurrentPlayer2?.SelectedCarId ?? -1;
 
-            // Отримуємо автомобіль із бази даних без відстеження (read-only)
             var selectedCar = _db.Cars.AsNoTracking().FirstOrDefault(c => c.Id == selectedCarId2);
 
             if (selectedCar == null)
             {
-                // Вибираємо перший автомобіль як fallback
                 selectedCar = _db.Cars.AsNoTracking().FirstOrDefault();
 
                 if (selectedCar != null && GameSession.Instance.CurrentPlayer2 != null)
                 {
                     GameSession.Instance.CurrentPlayer2.SelectedCarId = selectedCar.Id;
 
-                    // Оновлюємо профіль гравця у базі
                     var trackedPlayer = _db.PlayerProfiles.Find(GameSession.Instance.CurrentPlayer2.PlayerProfileId);
                     if (trackedPlayer != null)
                     {
@@ -167,9 +159,9 @@ namespace RetroTrafficRacer.ViewModels
                 PositionY = 400,
                 Width = 62,
                 Height = 124,
-                Speed = 3, // Використовуємо MaxSpeed як Speed
-                MaxSpeed = selectedCar?.MaxSpeed ?? 3, // Використовуємо MaxSpeed як Speed
-                TurnSpeed = selectedCar?.TurnSpeed ?? 1, // Використовуємо TurnAbility як TurnSpeed
+                Speed = 3,
+                MaxSpeed = selectedCar?.MaxSpeed ?? 3, 
+                TurnSpeed = selectedCar?.TurnSpeed ?? 1,
                 HasSecondLife = selectedCar?.HasSecondLife ?? false,
                 ImageSource = selectedCar?.ImageSource ?? "../Assets/Countach.png"
             };
@@ -259,13 +251,13 @@ namespace RetroTrafficRacer.ViewModels
         private void CalculateReward()
         {
             double baseReward = _elapsedGameTime + OvertakeCount;
-            double difficultyMultiplier = GetDifficultyMultiplier(CurrentDifficulty); // Easy: 1.0, Medium: 1.5, Hard: 2.0
+            double difficultyMultiplier = GetDifficultyMultiplier(CurrentDifficulty);
             EarnedMoney = (int)(baseReward * difficultyMultiplier);
         }
         private void CalculateReward2()
         {
             double baseReward2 = _elapsedGameTime2 + OvertakeCount2;
-            double difficultyMultiplier2 = GetDifficultyMultiplier(CurrentDifficulty); // Easy: 1.0, Medium: 1.5, Hard: 2.0
+            double difficultyMultiplier2 = GetDifficultyMultiplier(CurrentDifficulty);
             EarnedMoney2 = (int)(baseReward2 * difficultyMultiplier2);
         }
         private double GetDifficultyMultiplier(Difficulty difficulty)
@@ -445,10 +437,9 @@ namespace RetroTrafficRacer.ViewModels
             _elapsedGameTime += frameTime;
             Player.SpeedInKm = Player.Speed * 15;
 
-            // КРОК 5: Обробка натискань
-            if (Keyboard.IsKeyDown(Key.W)) // або твоя кнопка
+            if (Keyboard.IsKeyDown(Key.W)) 
                 Player.Accelerate(0.1);
-            else if (Keyboard.IsKeyDown(Key.S)) // або твоя кнопка
+            else if (Keyboard.IsKeyDown(Key.S))
                 Player.Decelerate(0.05);
             if (Keyboard.IsKeyDown(Key.A))
                 Player.MoveLeft();
@@ -474,9 +465,9 @@ namespace RetroTrafficRacer.ViewModels
          _elapsedGameTime2 += frameTime2;
             Player2.SpeedInKm = Player2.Speed * 15;
 
-            if (Keyboard.IsKeyDown(Key.Up)) // або твоя кнопка
+            if (Keyboard.IsKeyDown(Key.Up)) 
                 Player2.Accelerate(0.1);
-            else if (Keyboard.IsKeyDown(Key.Down)) // або твоя кнопка
+            else if (Keyboard.IsKeyDown(Key.Down)) 
                 Player2.Decelerate(0.05);
             if (Keyboard.IsKeyDown(Key.Left))
                 Player2.MoveLeft();
@@ -494,19 +485,15 @@ namespace RetroTrafficRacer.ViewModels
         {
             if (Math.Abs(Player.PositionX - _lastPlayerX) > _movementTolerance)
             {
-                // Гравець рухається
-                Debug.WriteLine($"Player moved: ΔY = {Math.Abs(Player.PositionX - _lastPlayerX)}");
-
                 _lastMovementTime = DateTime.Now;
                 _lastPlayerX = Player.PositionX;
             }
             else
             {
-                // Якщо пройшло достатньо часу без руху — спавнити "карателя"
                 if (DateTime.Now - _lastMovementTime > _idleThreshold)
                 {
                     SpawnPunisherCar(Player.PositionX, -150);
-                    _lastMovementTime = DateTime.Now.AddSeconds(5); // Щоб не спавнився постійно
+                    _lastMovementTime = DateTime.Now.AddSeconds(5);
                 }
             }
         }
@@ -519,11 +506,10 @@ namespace RetroTrafficRacer.ViewModels
             }
             else
             {
-                // Якщо пройшло достатньо часу без руху — спавнити "карателя"
                 if (DateTime.Now - _lastMovementTime2 > _idleThreshold2)
                 {
                     SpawnPunisherCar2(Player2.PositionX, -150);
-                    _lastMovementTime2 = DateTime.Now.AddSeconds(5); // Щоб не спавнився постійно
+                    _lastMovementTime2 = DateTime.Now.AddSeconds(5);
                 }
             }
         }
@@ -532,12 +518,12 @@ namespace RetroTrafficRacer.ViewModels
             var punisher = new TrafficCar
             {
                 PositionX = x,
-                PositionY = y - 600, // спавн вище, щоб їхав зверху
-                Speed = -1, // досить швидко
+                PositionY = y - 600, 
+                Speed = -1,
                 Width = 75,
                 Height = 150,
-                ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)], // або окрема текстура-каратель
-                RotationAngle = 180 // Головне!
+                ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)], 
+                RotationAngle = 180 
 
             };
 
@@ -548,12 +534,12 @@ namespace RetroTrafficRacer.ViewModels
             var punisher = new TrafficCar
             {
                 PositionX = x,
-                PositionY = y - 600, // спавн вище, щоб їхав зверху
-                Speed = -1, // досить швидко
+                PositionY = y - 600, 
+                Speed = -1, 
                 Width = 75,
                 Height = 150,
-                ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)], // або окрема текстура-каратель
-                RotationAngle = 180 // Головне!
+                ImageSource = _trafficTextures[_random.Next(_trafficTextures.Count)], 
+                RotationAngle = 180 
 
             };
 
@@ -572,13 +558,13 @@ namespace RetroTrafficRacer.ViewModels
         {
             InitializePoolSize();
             Traffic.Clear();
-            int spacing = 200; // Відстань між машинами по Y
+            int spacing = 250;
             for (int i = 0; i < PoolSize; i++)
             {
                 var car = new TrafficCar
                 {
                     PositionX = _lanePositions[_random.Next(_lanePositions.Count)],
-                    PositionY = -150 - i * spacing, // рівномірне розташування по Y
+                    PositionY = -150 - i * spacing,
                     Speed = _random.Next(1, 4),
                     Width = 75,
                     Height = 150,
@@ -587,19 +573,19 @@ namespace RetroTrafficRacer.ViewModels
                 Traffic.Add(car);
             }
 
-            ActivateInitialTraffic(10);
+            ActivateInitialTraffic(12);
         }
         private void InitializeTrafficPool2()
         {
             InitializePoolSize();
             Traffic2.Clear();
-            int spacing = 200; // Відстань між машинами по Y
+            int spacing = 250; 
             for (int i = 0; i < PoolSize; i++)
             {
                 var car = new TrafficCar
                 {
                     PositionX = _lanePositions[_random.Next(_lanePositions.Count)],
-                    PositionY = -150 - i * spacing, // рівномірне розташування по Y
+                    PositionY = -150 - i * spacing,
                     Speed = _random.Next(1, 4),
                     Width = 75,
                     Height = 150,
@@ -608,7 +594,7 @@ namespace RetroTrafficRacer.ViewModels
                 Traffic2.Add(car);
             }
 
-            ActivateInitialTraffic2(10);
+            ActivateInitialTraffic2(12);
         }
         public void InitializePoolSize()
         {
@@ -628,7 +614,7 @@ namespace RetroTrafficRacer.ViewModels
 
             while (activated < count && attempts < maxAttempts)
             {
-                var car = Traffic.FirstOrDefault(c => c.PositionY == -150); // ще не активований
+                var car = Traffic.FirstOrDefault(c => c.PositionY <= -150);
                 if (car == null) break;
 
                 double newX = _lanePositions[_random.Next(_lanePositions.Count)];
@@ -661,7 +647,7 @@ namespace RetroTrafficRacer.ViewModels
 
             while (activated2 < count && attempts2 < maxAttempts2)
             {
-                var car = Traffic2.FirstOrDefault(c => c.PositionY == -150); // ще не активований
+                var car = Traffic2.FirstOrDefault(c => c.PositionY <= -150); 
                 if (car == null) break;
 
                 double newX2 = _lanePositions[_random.Next(_lanePositions.Count)];
@@ -687,23 +673,21 @@ namespace RetroTrafficRacer.ViewModels
             }
         }
 
-        private const double MinGap = 180; // мінімальна відстань по Y між машинами
+        private const double MinGap = 180;
 
         private void UpdateTraffic()
         {
-            // 1. Групуємо всі машини по смузі (PositionX)
             var laneGroups = Traffic
                 .GroupBy(car => car.PositionX)
-                .ToDictionary(g => g.Key, g => g.OrderBy(c => c.PositionY).ToList()); // від найвище до найнижче
+                .ToDictionary(g => g.Key, g => g.OrderBy(c => c.PositionY).ToList());
 
             foreach (var car in Traffic)
             {
                 if (!laneGroups.TryGetValue(car.PositionX, out var carsInLane))
                     continue;
 
-                // 2. Знаходимо машину попереду (з меншою PositionY)
                 var index = carsInLane.IndexOf(car);
-                if (index > 0) // є машина перед нами
+                if (index > 0) 
                 {
                     var carAhead = carsInLane[index - 1];
                     double gap = car.PositionY - carAhead.PositionY;
@@ -714,10 +698,8 @@ namespace RetroTrafficRacer.ViewModels
                         car.Speed = Math.Min(car.Speed + 0.1, 3);
                 }
 
-                // 3. Оновлюємо позицію
                 car.UpdatePosition(Player.Speed);
 
-                // 4. Обгони
                 if (car.PositionY < Player.PositionY && !overtakeLock)
                 {
                     OvertakeCount += Player.Speed;
@@ -730,7 +712,6 @@ namespace RetroTrafficRacer.ViewModels
                     bumperOvertakeLock = true;
                 }
 
-                // 5. Респавн
                 if (car.PositionY > 1000)
                 {
                     TryRespawnTrafficCarFromPool(car);
@@ -742,7 +723,6 @@ namespace RetroTrafficRacer.ViewModels
 
         private void UpdateTraffic2()
         {
-            // Групуємо машини по lane (позиція X), сортуємо по PositionY (від найвищого до найнижчого)
             var laneGroups = Traffic2
                 .GroupBy(c => c.PositionX)
                 .ToDictionary(
@@ -825,7 +805,7 @@ namespace RetroTrafficRacer.ViewModels
                 }
             }
 
-            car.PositionY = -150; // відправити назад в "резерв"
+            car.PositionY = -150;
         }
         private void TryRespawnTrafficCarFromPool2(TrafficCar car)
         {
@@ -853,7 +833,7 @@ namespace RetroTrafficRacer.ViewModels
                 }
             }
 
-            car.PositionY = -150; // відправити назад в "резерв"
+            car.PositionY = -150;
         }
 
 
@@ -905,14 +885,14 @@ namespace RetroTrafficRacer.ViewModels
         private double _blinkTimer = 0;
         private const double BlinkInterval = 0.2;
         private bool _isVisible = true;
-        private string _originalImageSource; // Зберігає оригінальну текстуру
+        private string _originalImageSource;
         private bool _usedSecondLife2 = false;
         private double _invincibilityTime2 = 0;
         private const double InvincibilityDuration2 = 3.0;
         private double _blinkTimer2 = 0;
         private const double BlinkInterval2 = 0.2;
         private bool _isVisible2 = true;
-        private string _originalImageSource2; // Зберігає оригінальну текстуру
+        private string _originalImageSource2; 
 
         private void OnCollision()
         {
@@ -1112,7 +1092,7 @@ namespace RetroTrafficRacer.ViewModels
 
             var scoreEntry = new ScoreEntry
             {
-                PlayerProfileId = currentPlayer.PlayerProfileId,   // встановлюємо зв'язок з гравцем
+                PlayerProfileId = currentPlayer.PlayerProfileId,  
                 Score = score,
                 Difficulty = difficulty,
                 DateAchieved = DateTime.Now
@@ -1128,7 +1108,7 @@ namespace RetroTrafficRacer.ViewModels
 
             var scoreEntry2 = new ScoreEntry
             {
-                PlayerProfileId = currentPlayer2.PlayerProfileId,   // встановлюємо зв'язок з гравцем
+                PlayerProfileId = currentPlayer2.PlayerProfileId,  
                 Score = score,
                 Difficulty = difficulty,
                 DateAchieved = DateTime.Now

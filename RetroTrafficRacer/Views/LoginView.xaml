@@ -8,7 +8,6 @@
              d:DesignHeight="450" d:DesignWidth="800">
 
     <UserControl.Resources>
-        <!-- Піксельний стиль кнопок -->
         <Style x:Key="PixelButtonStyle" TargetType="Button">
             <Setter Property="FontFamily" Value="Courier New"/>
             <Setter Property="FontSize" Value="16"/>
@@ -39,7 +38,6 @@
             </Setter>
         </Style>
 
-        <!-- Стиль TextBox -->
         <Style TargetType="TextBox">
             <Setter Property="FontFamily" Value="Courier New"/>
             <Setter Property="FontSize" Value="16"/>
@@ -52,7 +50,6 @@
             <Setter Property="CaretBrush" Value="#00FF00"/>
         </Style>
 
-        <!-- Стиль CheckBox -->
         <Style TargetType="CheckBox">
             <Setter Property="FontFamily" Value="Courier New"/>
             <Setter Property="FontSize" Value="16"/>
@@ -61,7 +58,6 @@
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
 
-        <!-- Стиль TextBlock заголовків -->
         <Style x:Key="HeaderTextBlockStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Courier New"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -81,7 +77,6 @@
 
         <StackPanel Grid.ColumnSpan="2">
 
-            <!-- Назва гри -->
             <TextBlock Text="== RETRO TRAFFIC RACER ==" 
                        FontFamily="Courier New"
                        FontSize="22"
@@ -90,21 +85,18 @@
                        HorizontalAlignment="Center"
                        Margin="0,0,0,20"/>
 
-            <!-- Підказка для логіна -->
             <TextBlock Text="ВВЕДІТЬ СВІЙ ЛОГІН(АБО СТВОРІТЬ НОВИЙ):"
                        Style="{StaticResource HeaderTextBlockStyle}"
                        FontSize="14"
                        Margin="0,0,0,10"
                        HorizontalAlignment="Center"/>
 
-            <!-- Логін 1-го гравця -->
             <TextBox x:Name="LoginBox" Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}" Width="200">
                 <TextBox.InputBindings>
                     <KeyBinding Key="Enter" Command="{Binding LoginCommand}" />
                 </TextBox.InputBindings>
             </TextBox>
 
-            <!-- Кнопка Submit -->
             <Button Content="Увійти"
                     Command="{Binding LoginCommand}"
                     Style="{StaticResource PixelButtonStyle}"
@@ -112,17 +104,14 @@
                     HorizontalAlignment="Center"
                     Margin="0,10,0,0"/>
 
-            <!-- Логін 2-го гравця -->
             <CheckBox Content="ДОДАТИ ЛОГІН ДРУГОГО ГРАВЦЯ" IsChecked="{Binding IsSecondPlayerEnabled}" Margin="40,10,0,5"/>
 
-            <!-- Поля другого гравця -->
             <StackPanel Margin="0,0,0,0"
                         Visibility="{Binding IsSecondPlayerEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
                 <TextBlock Text="ІМ'Я ДРУГОГО ГРАВЦЯ:" Foreground="White" Margin="0,10,0,5" Style="{StaticResource HeaderTextBlockStyle}"/>
                 <TextBox Text="{Binding SecondPlayerName}" Width="200"/>
             </StackPanel>
 
-            <!-- Кнопка Quit -->
             <Button Content="⏻ ВИХІД"
                     Command="{Binding QuitCommand}"
                     Style="{StaticResource PixelButtonStyle}"

@@ -54,7 +54,6 @@ namespace RetroTrafficRacer.ViewModels
                 return;
             }
 
-            // Шукаємо гравця з усіма потрібними навігаційними властивостями
             var player = _db.PlayerProfiles
                 .Include(p => p.OwnedCars)
                 .Include(p => p.SelectedCar)
@@ -62,7 +61,6 @@ namespace RetroTrafficRacer.ViewModels
 
             if (player == null)
             {
-                // Якщо гравець не знайдений - створюємо нового
                 var firstCar = _db.Cars.FirstOrDefault();
 
                 if (firstCar == null)
@@ -82,18 +80,15 @@ namespace RetroTrafficRacer.ViewModels
     }
                 };
 
-                // Додаємо профіль до БД
                 _db.PlayerProfiles.Add(player);
                 _db.SaveChanges();
 
-                // Завантажуємо створеного профіля з усіма зв'язками (щоб уникнути проблем з навігаційними властивостями)
                 player = _db.PlayerProfiles
                     .Include(p => p.OwnedCars)
                     .Include(p => p.SelectedCar)
                     .FirstOrDefault(p => p.PlayerName == PlayerName)!;
             }
 
-            // Зберігаємо поточного гравця у сесії гри
             GameSession.Instance.CurrentPlayer = player;
             LoginSecondPlayerInternal();
 
@@ -146,7 +141,6 @@ namespace RetroTrafficRacer.ViewModels
                     .FirstOrDefault(p => p.PlayerName == secondPlayerName)!;
             }
 
-            // Зберігаємо другого гравця у сесії гри
             GameSession.Instance.CurrentPlayer2 = player2;
         }
 

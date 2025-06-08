@@ -21,14 +21,12 @@ namespace RetroTrafficRacer.ViewModels
 
         public GameSettingsViewModel()
         {
-            // Отримати поточне значення з GameSettings
             SelectedDifficulty = GameSettings.Instance.CurrentDifficulty;
             SaveSettingsCommand = new RelayCommand(SaveSettings);
         }
 
         private void SaveSettings()
         {
-            // Записати назад у GameSettings
             GameSettings.Instance.CurrentDifficulty = SelectedDifficulty;
             SettingsSaved?.Invoke();
         }

@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 namespace RetroTrafficRacer.Models
 {
-    public class PlayerCar : Car, INotifyPropertyChanged
+    public class PlayerCar : Car
     {
         private bool _isInvincible;
         public bool IsInvincible
@@ -20,10 +20,6 @@ namespace RetroTrafficRacer.Models
             }
         }
         private bool _isVisible = true;
-
-
-       
-
         public bool IsVisible
         {
             get => _isVisible;
